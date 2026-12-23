@@ -10,6 +10,19 @@ import {
 } from "../../data/portfolio";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
+
+/*
+ * Model pertama dipilih karena paling cepat menjawab. Kalau gagal atau
+ * belum mengirim teks sampai batas waktunya, model berikutnya dicoba.
+ */
+const MODELS = [
+  {
+    name: process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
+    firstTextMs: 6_000,
+  },
+  { name: "gemini-3.6-flash", firstTextMs: 40_000 },
+];
 
 type IncomingMessage = {
   role: "user" | "assistant";
@@ -59,7 +72,8 @@ ${PORTFOLIO_FACTS}
 
 Response rules:
 - Reply in the same language used by the visitor.
-- Be friendly, clear, and concise.
+- Be friendly, clear, and concise. Stay under 80 words unless asked for detail.
+- Write plain text only. Do not use Markdown symbols such as ** or #.
 - Prioritize questions about Dyhel's portfolio, skills, projects, and networking.
 - You may explain general networking concepts when useful.
 - Do not invent employment history, certifications, contact details,
@@ -138,120 +152,145 @@ function toGeminiContents(messages: IncomingMessage[]) {
   }));
 }
 
-export async function POST(request: Request) {
+/* Menunggu potongan teks pertama, lalu mengembalikan sisa alirannya. */
+async function startAnswer(
+  ai: GoogleGenAI,
+  model: (typeof MODELS)[number],
+  messages: IncomingMessage[],
+  visitorSignal: AbortSignal,
+) {
+  const timeout = new AbortController();
+  const timer = setTimeout(
+    () => timeout.abort(new Error(`${model.name} terlalu lama`)),
+    model.firstTextMs,
+  );
+
   try {
-    const clientId = getClientId(request);
-
-    if (isRateLimited(clientId)) {
-      return NextResponse.json(
-        {
-          error:
-            "Terlalu banyak pesan dalam satu menit. Tunggu sebentar lalu coba lagi.",
-        },
-        { status: 429 },
-      );
-    }
-
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    if (!apiKey) {
-      return NextResponse.json(
-        {
-          error:
-            "GEMINI_API_KEY belum dipasang di environment server.",
-        },
-        { status: 500 },
-      );
-    }
-
-    const body = (await request.json()) as {
-      messages?: unknown;
-    };
-
-    const messages = parseMessages(body.messages);
-
-    if (messages.length === 0) {
-      return NextResponse.json(
-        { error: "Pesan tidak valid atau masih kosong." },
-        { status: 400 },
-      );
-    }
-
-    const ai = new GoogleGenAI({ apiKey });
-
-    const response = await ai.models.generateContent({
-      model:
-        process.env.GEMINI_MODEL ?? "gemini-3.6-flash",
+    const chunks = await ai.models.generateContentStream({
+      model: model.name,
       contents: toGeminiContents(messages),
       config: {
         systemInstruction: SYSTEM_PROMPT,
         maxOutputTokens: 450,
-        thinkingConfig: {
-          thinkingLevel: ThinkingLevel.LOW,
-        },
+        thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+        abortSignal: AbortSignal.any([timeout.signal, visitorSignal]),
       },
     });
 
-    const answer = response.text?.trim();
-
-    if (!answer) {
-      return NextResponse.json(
-        {
-          error:
-            "Gemini tidak mengembalikan jawaban teks.",
-        },
-        { status: 502 },
-      );
+    for (;;) {
+      const { value, done } = await chunks.next();
+      if (done) throw new Error(`${model.name} tidak mengembalikan teks`);
+      if (value.text) return { first: value.text, chunks };
     }
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-    return NextResponse.json({ message: answer });
-  } catch (error) {
-    console.error("Dyhel Gemini route error:", error);
+function errorResponse(error: unknown) {
+  const status =
+    typeof error === "object" &&
+    error !== null &&
+    "status" in error &&
+    typeof error.status === "number"
+      ? error.status
+      : 500;
 
-    const status =
-      typeof error === "object" &&
-      error !== null &&
-      "status" in error &&
-      typeof error.status === "number"
-        ? error.status
-        : 500;
+  const message =
+    error instanceof Error ? error.message.toLowerCase() : "";
 
-    const message =
-      error instanceof Error ? error.message : "";
-
-    if (
-      status === 429 ||
-      message.toLowerCase().includes("quota")
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            "Kuota Gemini API sedang habis atau terkena rate limit.",
-        },
-        { status: 429 },
-      );
-    }
-
-    if (
-      status === 401 ||
-      status === 403 ||
-      message.toLowerCase().includes("api key")
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            "Gemini API key ditolak. Periksa GEMINI_API_KEY.",
-        },
-        { status: 500 },
-      );
-    }
-
+  if (status === 429 || message.includes("quota")) {
     return NextResponse.json(
-      {
-        error:
-          "Chatbot Gemini sedang mengalami gangguan. Silakan coba kembali.",
-      },
+      { error: "Kuota Gemini API sedang habis atau terkena rate limit." },
+      { status: 429 },
+    );
+  }
+
+  if (status === 401 || status === 403 || message.includes("api key")) {
+    return NextResponse.json(
+      { error: "Gemini API key ditolak. Periksa GEMINI_API_KEY." },
       { status: 500 },
     );
   }
+
+  return NextResponse.json(
+    { error: "Chatbot Gemini sedang mengalami gangguan. Silakan coba kembali." },
+    { status: 500 },
+  );
+}
+
+export async function POST(request: Request) {
+  if (isRateLimited(getClientId(request))) {
+    return NextResponse.json(
+      {
+        error:
+          "Terlalu banyak pesan dalam satu menit. Tunggu sebentar lalu coba lagi.",
+      },
+      { status: 429 },
+    );
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: "GEMINI_API_KEY belum dipasang di environment server." },
+      { status: 500 },
+    );
+  }
+
+  const body = (await request.json().catch(() => null)) as {
+    messages?: unknown;
+  } | null;
+  const messages = parseMessages(body?.messages);
+
+  if (messages.length === 0) {
+    return NextResponse.json(
+      { error: "Pesan tidak valid atau masih kosong." },
+      { status: 400 },
+    );
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+  let lastError: unknown;
+
+  for (const model of MODELS) {
+    try {
+      const { first, chunks } = await startAnswer(
+        ai,
+        model,
+        messages,
+        request.signal,
+      );
+      const encoder = new TextEncoder();
+
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(encoder.encode(first));
+        },
+        async pull(controller) {
+          const { value, done } = await chunks.next();
+          if (done) controller.close();
+          else controller.enqueue(encoder.encode(value.text ?? ""));
+        },
+        async cancel() {
+          await chunks.return(undefined);
+        },
+      });
+
+      return new Response(stream, {
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Chat-Model": model.name,
+        },
+      });
+    } catch (error) {
+      if (request.signal.aborted) break;
+      console.error(`Dyhel Gemini route error (${model.name}):`, error);
+      lastError = error;
+    }
+  }
+
+  return errorResponse(lastError);
 }

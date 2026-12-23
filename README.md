@@ -17,7 +17,7 @@ Chatbot butuh file `.env.local`. Tanpa key, bagian lain website tetap jalan.
 
 ```bash
 GEMINI_API_KEY=isi-key-kamu
-GEMINI_MODEL=gemini-3.6-flash # opsional
+GEMINI_MODEL=gemini-3.5-flash-lite # opsional
 ```
 
 ## Struktur

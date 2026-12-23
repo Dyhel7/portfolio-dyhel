@@ -119,6 +119,8 @@ export default function AiChat() {
     setInput("");
     setLoading(true);
 
+    const answer = makeMessage("assistant", "");
+
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -133,25 +135,33 @@ export default function AiChat() {
         }),
       });
 
-      const data = (await response.json()) as {
-        message?: string;
-        error?: string;
-      };
+      if (!response.ok || !response.body) {
+        const data = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(data?.error ?? "Chatbot gagal menjawab.");
+      }
 
-      if (!response.ok) {
-        throw new Error(
-          data.error ?? "Chatbot gagal menjawab.",
+      // Jawaban ditampilkan sambil diterima, tidak menunggu selesai.
+      const reader = response.body
+        .pipeThrough(new TextDecoderStream())
+        .getReader();
+
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+
+        answer.content += value;
+        const partial = { ...answer };
+        setMessages((current) =>
+          current.at(-1)?.id === partial.id
+            ? [...current.slice(0, -1), partial]
+            : [...current, partial],
         );
       }
 
-      setMessages((current) => [
-        ...current,
-        makeMessage(
-          "assistant",
-          data.message?.trim() ||
-            "Gemini tidak mengembalikan jawaban.",
-        ),
-      ]);
+      if (!answer.content) throw new Error("Gemini tidak mengembalikan jawaban.");
     } catch (error) {
       setMessages((current) => [
         ...current,
@@ -264,6 +274,7 @@ export default function AiChat() {
           ref={listRef}
           className={styles.messages}
           aria-live="polite"
+          aria-busy={loading}
         >
           {messages.map((message) => (
             <article
@@ -283,7 +294,7 @@ export default function AiChat() {
             </article>
           ))}
 
-          {loading && (
+          {loading && messages.at(-1)?.role === "user" && (
             <article
               className={`${styles.message} ${styles.assistant}`}
             >
