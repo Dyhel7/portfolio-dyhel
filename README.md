@@ -26,6 +26,7 @@ GEMINI_MODEL=gemini-3.6-flash # opsional
 | --- | --- |
 | `app/data/portfolio.ts` | Semua isi dari CV: pengalaman, pendidikan, skill, project |
 | `app/page.tsx` | Halaman Work |
+| `app/components/demos/` | Simulasi project: terminal MikroTik, topologi FTTH, monitoring NOC |
 | `app/info/page.tsx` | Halaman Info |
 | `app/components/` | Header, footer, intro, chatbot, dan animasi masuk |
 | `app/api/chat/route.ts` | API chatbot |

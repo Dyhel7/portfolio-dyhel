@@ -1,0 +1,196 @@
+.router {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 12px;
+  border-right: 1px solid var(--line);
+}
+
+.menu button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  text-align: left;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.menu button:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.menu button[aria-pressed="true"] {
+  color: var(--background);
+  background: var(--ink);
+}
+
+.terminal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 330px auto;
+  min-width: 0;
+}
+
+.commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--soft-line);
+}
+
+.commands button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  transition: border-color 200ms ease;
+}
+
+.commands button:hover {
+  border-color: var(--ink);
+}
+
+.screen {
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  scrollbar-width: thin;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.entry {
+  margin-bottom: 20px;
+  animation: print 420ms var(--ease-out) backwards;
+}
+
+.entry p {
+  margin: 0;
+}
+
+.entry p span {
+  color: var(--dim);
+}
+
+.entry pre {
+  margin: 6px 0 0;
+  font: inherit;
+  color: var(--muted);
+}
+
+.prompt {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px 10px 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.prompt label {
+  flex: none;
+  color: var(--dim);
+}
+
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  outline: none;
+}
+
+.prompt:focus-within {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.prompt button {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.prompt button:hover {
+  color: var(--background);
+  background: var(--ink);
+}
+
+@keyframes print {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .router {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu {
+    flex-direction: row;
+    padding: 10px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .menu button {
+    flex: none;
+  }
+
+  .commands {
+    padding: 12px;
+  }
+
+  .screen {
+    padding: 14px;
+    font-size: 0.74rem;
+  }
+
+  .prompt {
+    padding-left: 14px;
+  }
+
+  .prompt label {
+    font-size: 0;
+  }
+
+  .prompt label::before {
+    font-size: 0.9rem;
+    content: ">";
+  }
+
+  /* 16px mencegah iOS memperbesar layar saat mengetik. */
+  .prompt input {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,287 @@
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px;
+}
+
+.scenarios button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--panel);
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    color 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.scenarios button:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.scenarios button[aria-pressed="true"] {
+  color: var(--background);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 0.42fr);
+  align-items: center;
+  padding: 34px clamp(18px, 4vw, 48px) 44px;
+}
+
+.chain {
+  display: flex;
+  align-items: center;
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.step:first-child {
+  flex: none;
+}
+
+.node {
+  flex: none;
+  width: clamp(64px, 7vw, 88px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  transition:
+    color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 420ms var(--ease-out);
+}
+
+.node:hover {
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.06);
+}
+
+.node[aria-pressed="true"] {
+  color: var(--background);
+  background: var(--ink);
+}
+
+/* Titik yang bergerak menggambarkan sinyal optik di dalam kabel. */
+.link {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 6px,
+    rgba(255, 255, 255, 0.2) 6px 24px
+  );
+  background-size: 24px 2px;
+  animation: flow 900ms linear infinite;
+  transition: opacity 420ms ease;
+}
+
+.link[data-cut="true"],
+.link[data-dead="true"],
+[data-status="Dying Gasp"] .link {
+  background: rgba(255, 255, 255, 0.2);
+  animation: none;
+}
+
+.link[data-cut="true"]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  content: "×";
+  border-radius: 50%;
+  color: var(--background);
+  background: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  animation: cut 420ms var(--ease-out);
+}
+
+.homes {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  list-style: none;
+}
+
+.homes li {
+  display: flex;
+  align-items: center;
+}
+
+.homes .link {
+  flex: 0 0 clamp(20px, 3vw, 44px);
+}
+
+.homes .link[data-cut="true"]::after {
+  width: 22px;
+  height: 22px;
+}
+
+.homes li > div {
+  flex: 1;
+  padding: 11px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  background: var(--panel);
+  transition:
+    color 420ms ease,
+    border-color 420ms ease,
+    background-color 420ms ease;
+}
+
+.homes b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 540;
+}
+
+.homes li > div span {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.homes [data-status="LOS"] > div {
+  border-style: dashed;
+  background: transparent;
+}
+
+.homes [data-status="LOS"] b {
+  color: var(--dim);
+}
+
+.homes [data-status="LOS"] > div span {
+  color: var(--ink);
+}
+
+.homes [data-status="Dying Gasp"] > div {
+  color: var(--background);
+  background: var(--ink);
+  animation: gasp 1.4s ease-in-out infinite;
+}
+
+.homes [data-status="Dying Gasp"] > div span {
+  color: #333333;
+}
+
+.detail {
+  min-height: 172px;
+  padding: 24px clamp(18px, 4vw, 48px) 30px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  animation: detail 480ms var(--ease-out);
+}
+
+.detail h3 {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
+  font-weight: 540;
+  letter-spacing: -0.02em;
+}
+
+.detail p,
+.detail dl,
+.detail dd {
+  margin: 0;
+}
+
+.detail p,
+.detail dd {
+  max-width: 62ch;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.detail dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+}
+
+.detail dt {
+  margin-bottom: 4px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+@keyframes flow {
+  to {
+    background-position: 24px 0;
+  }
+}
+
+@keyframes cut {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+
+@keyframes gasp {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes detail {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (max-width: 860px) {
+  .scenarios {
+    padding: 14px;
+  }
+
+  .map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 18px 14px 28px;
+  }
+
+  .node {
+    width: 58px;
+    font-size: 0.74rem;
+  }
+
+  .homes {
+    margin-left: 28px;
+  }
+
+  .homes .link {
+    flex-basis: 34px;
+  }
+
+  .detail {
+    padding: 20px 14px 24px;
+  }
+
+  .detail dl {
+    grid-template-columns: 1fr;
+  }
+}

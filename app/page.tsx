@@ -1,87 +1,17 @@
+import FiberDemo from "./components/demos/FiberDemo";
+import MonitorDemo from "./components/demos/MonitorDemo";
+import RouterDemo from "./components/demos/RouterDemo";
+import PointerGlow from "./components/PointerGlow";
 import PortfolioFooter from "./components/PortfolioFooter";
+import Reveal from "./components/Reveal";
 import { profile, projects } from "./data/portfolio";
 import styles from "./page.module.css";
 
-function ProjectVisual({ type }: { type: string }) {
-  if (type === "fiber") {
-    return (
-      <div
-        className={`${styles.visual} ${styles.visualFiber}`}
-        aria-hidden="true"
-      >
-        <div className={styles.fiberPath} />
-        <span className={`${styles.node} ${styles.nodeA}`}>CORE</span>
-        <span className={`${styles.node} ${styles.nodeB}`}>OLT</span>
-        <span className={`${styles.node} ${styles.nodeC}`}>ODP</span>
-        <span className={`${styles.node} ${styles.nodeD}`}>ONU</span>
-        <span className={styles.visualCaption}>FTTH / GPON TOPOLOGY</span>
-      </div>
-    );
-  }
-
-  if (type === "monitor") {
-    return (
-      <div
-        className={`${styles.visual} ${styles.visualMonitor}`}
-        aria-hidden="true"
-      >
-        <div className={styles.monitorWindow}>
-          <div className={styles.monitorBar}>
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className={styles.chart}>
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className={styles.statusRows}>
-            <span>OLT-01</span>
-            <b>ONLINE</b>
-            <span>ONU-128</span>
-            <b>SYNC</b>
-            <span>ROUTER-DIST</span>
-            <b>ACTIVE</b>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={`${styles.visual} ${styles.visualRouter}`}
-      aria-hidden="true"
-    >
-      <div className={styles.routerWindow}>
-        <div className={styles.routerTop}>
-          <span>MIKROTIK CHR</span>
-          <span>v7</span>
-        </div>
-        <div className={styles.routerGrid}>
-          <div className={styles.routerMenu}>
-            <span>Interfaces</span>
-            <span>IP</span>
-            <span>Routing</span>
-            <span>System</span>
-          </div>
-          <div className={styles.routerContent}>
-            <div className={styles.command}>/ip address print</div>
-            <div className={styles.command}>/ip route print</div>
-            <div className={styles.command}>/interface bridge print</div>
-            <div className={styles.command}>/system resource print</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+const demos = {
+  router: RouterDemo,
+  fiber: FiberDemo,
+  monitor: MonitorDemo,
+};
 
 export default function WorkPage() {
   return (
@@ -99,6 +29,7 @@ export default function WorkPage() {
           </div>
 
           <div className={styles.hero}>
+            <PointerGlow className={styles.glow} />
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>{profile.name} / {profile.role}</p>
 
@@ -138,29 +69,35 @@ export default function WorkPage() {
           </div>
 
           <div className={styles.projects}>
-            {projects.map((project, index) => (
-              <article className={styles.projectCard} key={project.title}>
-                <div className={styles.projectTop}>
-                  <div>
-                    <p className={styles.projectNumber}>{String(index + 1).padStart(2, "0")}</p>
-                    <h2>{project.title}</h2>
+            {projects.map((project, index) => {
+              const Demo = demos[project.demo];
+
+              return (
+                <Reveal
+                  as="article"
+                  className={styles.projectCard}
+                  key={project.title}
+                >
+                  <p className={styles.projectNumber}>
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h2>{project.title}</h2>
+
+                  <div className={styles.projectMeta}>
+                    <p>{project.context}</p>
+                    <p>{project.summary}</p>
                   </div>
-                </div>
 
-                <div className={styles.projectMeta}>
-                  <p>{project.context}</p>
-                  <p>{project.summary}</p>
-                </div>
+                  <Demo />
 
-                <ProjectVisual type={project.demo} />
-
-                <div className={styles.projectTags}>
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
+                  <div className={styles.projectTags}>
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </article>
       </section>
