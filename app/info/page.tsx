@@ -1,12 +1,5 @@
-"use client";
-
-import {
-  useEffect,
-  useRef,
-  type CSSProperties,
-} from "react";
 import PortfolioFooter from "../components/PortfolioFooter";
-import PortfolioHeader from "../components/PortfolioHeader";
+import Reveal from "../components/Reveal";
 import styles from "./info.module.css";
 
 const experiences = [
@@ -59,72 +52,28 @@ const learning = [
 ];
 
 export default function InfoPage() {
-  const progressRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const updateProgress = () => {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${progress})`;
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add(styles.visible);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 },
-    );
-
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-
-    document
-      .querySelectorAll<HTMLElement>("[data-info-reveal]")
-      .forEach((element) => observer.observe(element));
-
-    return () => {
-      window.removeEventListener("scroll", updateProgress);
-      observer.disconnect();
-    };
-  }, []);
-
   return (
     <main className={styles.page}>
-      <div className={styles.progress}>
-        <span ref={progressRef} />
-      </div>
-
-      <PortfolioHeader active="info" />
-
       <section id="top" className={styles.intro}>
-        <div className={styles.introHeader} data-info-reveal>
+        <Reveal className={styles.introHeader}>
           <p>ABOUT ME</p>
 
           <h1>
             I&apos;m passionate about building reliable systems that{" "}
             <em>keep people connected.</em>
           </h1>
-        </div>
+        </Reveal>
 
         <div className={styles.introGrid}>
-          <article className={styles.portrait} data-info-reveal>
+          <Reveal as="article" className={styles.portrait}>
             <div className={styles.portraitGrid} />
             <span className={styles.orbit} />
             <span className={styles.letter}>D</span>
             <span className={styles.signal}>)))</span>
             <p>NETWORK / NOC / FTTH</p>
-          </article>
+          </Reveal>
 
-          <article className={styles.introStory} data-info-reveal>
+          <Reveal as="article" className={styles.introStory}>
             <p className={styles.label}>CURRENTLY</p>
 
             <p>
@@ -139,12 +88,12 @@ export default function InfoPage() {
               FTTH, optical power, OLT ZTE C320, serta proses troubleshooting
               pelanggan dari sisi NOC sampai tim lapangan.
             </p>
-          </article>
+          </Reveal>
         </div>
       </section>
 
       <section className={styles.storySection}>
-        <article className={styles.storyBlock} data-info-reveal>
+        <Reveal as="article" className={styles.storyBlock}>
           <div className={styles.storyIndex}>01</div>
 
           <div className={styles.storyCopy}>
@@ -170,9 +119,9 @@ export default function InfoPage() {
             <i />
             <span>ONU</span>
           </div>
-        </article>
+        </Reveal>
 
-        <article className={styles.storyBlock} data-info-reveal>
+        <Reveal as="article" className={styles.storyBlock}>
           <div className={styles.storyIndex}>02</div>
 
           <div className={styles.storyCopy}>
@@ -206,9 +155,9 @@ export default function InfoPage() {
               <b>STATUS ONLINE</b>
             </div>
           </div>
-        </article>
+        </Reveal>
 
-        <article className={styles.storyBlock} data-info-reveal>
+        <Reveal as="article" className={styles.storyBlock}>
           <div className={styles.storyIndex}>03</div>
 
           <div className={styles.storyCopy}>
@@ -231,9 +180,9 @@ export default function InfoPage() {
             <span className={styles.labNodeC}>RCONFIG</span>
             <span className={styles.labNodeD}>OLT</span>
           </div>
-        </article>
+        </Reveal>
 
-        <article className={styles.storyBlock} data-info-reveal>
+        <Reveal as="article" className={styles.storyBlock}>
           <div className={styles.storyIndex}>04</div>
 
           <div className={styles.storyCopy}>
@@ -256,26 +205,21 @@ export default function InfoPage() {
             <span>DOCUMENT</span>
             <span>REPEAT</span>
           </div>
-        </article>
+        </Reveal>
       </section>
 
       <section className={styles.experienceSection}>
-        <div className={styles.sectionTitle} data-info-reveal>
+        <Reveal className={styles.sectionTitle}>
           <p>EXPERIENCE</p>
           <h2>Where I&apos;ve been learning.</h2>
-        </div>
+        </Reveal>
 
         <div className={styles.experienceList}>
-          {experiences.map((experience, index) => {
-            const delay = {
-              "--delay": `${index * 90}ms`,
-            } as CSSProperties;
-
-            return (
-              <article
+          {experiences.map((experience, index) => (
+              <Reveal
+                as="article"
                 key={`${experience.company}-${experience.role}`}
-                data-info-reveal
-                style={delay}
+                delay={index * 90}
               >
                 <p>{experience.period}</p>
 
@@ -285,14 +229,13 @@ export default function InfoPage() {
                 </div>
 
                 <p>{experience.description}</p>
-              </article>
-            );
-          })}
+              </Reveal>
+          ))}
         </div>
       </section>
 
       <section className={styles.capabilities}>
-        <article className={styles.skillPanel} data-info-reveal>
+        <Reveal as="article" className={styles.skillPanel}>
           <p className={styles.label}>CAPABILITIES</p>
 
           <div>
@@ -304,9 +247,9 @@ export default function InfoPage() {
               </span>
             ))}
           </div>
-        </article>
+        </Reveal>
 
-        <article className={styles.learningPanel} data-info-reveal>
+        <Reveal as="article" className={styles.learningPanel}>
           <p className={styles.label}>LEARNING PATH</p>
 
           <div>
@@ -317,7 +260,7 @@ export default function InfoPage() {
               </span>
             ))}
           </div>
-        </article>
+        </Reveal>
       </section>
 
       <PortfolioFooter nextPage="work" />

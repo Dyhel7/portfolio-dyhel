@@ -1,5 +1,4 @@
 import PortfolioFooter from "./components/PortfolioFooter";
-import PortfolioHeader from "./components/PortfolioHeader";
 import styles from "./page.module.css";
 
 const projects = [
@@ -119,8 +118,6 @@ function ProjectVisual({ type }: { type: string }) {
 export default function WorkPage() {
   return (
     <main className={styles.page}>
-      <PortfolioHeader active="work" />
-
       <section id="top" className={styles.heroSection}>
         <article className={styles.browserFrame}>
           <div className={styles.browserTop}>

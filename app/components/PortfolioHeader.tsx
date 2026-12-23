@@ -1,52 +1,55 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import ScrollProgress from "./ScrollProgress";
 import styles from "./portfolio-shell.module.css";
 
-type PortfolioHeaderProps = {
-  active: "work" | "info";
-};
+const pages = [
+  { href: "/", label: "Work" },
+  { href: "/info", label: "Info" },
+];
 
-export default function PortfolioHeader({
-  active,
-}: PortfolioHeaderProps) {
+export default function PortfolioHeader() {
+  const pathname = usePathname();
+  const active = pages.findIndex((page) => page.href === pathname);
+
   return (
-    <header className={styles.header}>
-      <Link
-        className={styles.brand}
-        href="/"
-        aria-label="Buka halaman Work"
+    <>
+      <ScrollProgress />
+
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/" aria-label="Dyhel, ke halaman Work">
+          DYHEL.
+        </Link>
+
+        <div className={styles.headerLinks}>
+          <a
+            href="https://github.com/dyhel7"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+          <a href="mailto:heldy@salam.net.id">Email</a>
+        </div>
+      </header>
+
+      <nav
+        className={styles.nav}
+        data-active={active}
+        aria-label="Navigasi utama"
       >
-        DYHEL.
-      </Link>
-
-      <nav className={styles.nav} aria-label="Navigasi utama">
-        <Link
-          className={active === "work" ? styles.active : ""}
-          href="/"
-        >
-          Work
-        </Link>
-
-        <Link
-          className={active === "info" ? styles.active : ""}
-          href="/info"
-        >
-          Info
-        </Link>
+        {pages.map((page, index) => (
+          <Link
+            key={page.href}
+            href={page.href}
+            aria-current={index === active ? "page" : undefined}
+          >
+            {page.label}
+          </Link>
+        ))}
       </nav>
-
-      <div className={styles.headerLinks}>
-        <a
-          href="https://github.com/dyhel7"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-        </a>
-
-        <a href="mailto:heldy@salam.net.id">
-          Email
-        </a>
-      </div>
-    </header>
+    </>
   );
 }

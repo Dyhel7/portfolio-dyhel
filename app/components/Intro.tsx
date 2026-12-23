@@ -1,126 +1,90 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { INTRO_STORAGE_KEY } from "./boot-script";
+import styles from "./intro.module.css";
 
 const INTRO_TEXT = "//Ha_llo!";
-const STORAGE_KEY = "dyhel-intro-played";
+const TYPE_MS = 95;
+const HOLD_MS = 380;
+const EXIT_MS = 700;
 
-type IntroPhase = "typing" | "hold" | "exit";
-
+/*
+ * Intro diputar sekali per tab. Skrip di boot-script.ts menandai <html>
+ * sebelum halaman digambar, jadi kunjungan berikutnya tidak berkedip.
+ */
 export default function Intro() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [displayedText, setDisplayedText] = useState("");
-  const [phase, setPhase] = useState<IntroPhase>("typing");
+  const [length, setLength] = useState(0);
+  const [phase, setPhase] = useState<"typing" | "exit" | "done">("typing");
 
   useEffect(() => {
-    /*
-     * Intro hanya diputar sekali selama tab browser masih terbuka.
-     * Refresh halaman tidak akan mengulang intro.
-     */
-    
-    setIsVisible(true);
+    const root = document.documentElement;
+    if (root.dataset.intro === "done") return;
 
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    let count = 0;
+    let holdTimer = 0;
+    let exitTimer = 0;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    let characterIndex = 0;
-    let typingTimer: number | undefined;
-    let holdTimer: number | undefined;
-    let exitTimer: number | undefined;
-
-    const finishIntro = (holdDuration = 700, exitDuration = 1200) => {
-      setPhase("hold");
-
-      holdTimer = window.setTimeout(() => {
-        setPhase("exit");
-      }, holdDuration);
-
+    const exit = () => {
+      if (exitTimer) return;
+      window.clearInterval(typing);
+      window.clearTimeout(holdTimer);
+      setPhase("exit");
       exitTimer = window.setTimeout(() => {
-               setIsVisible(false);
-        document.body.style.overflow = originalOverflow;
-      }, holdDuration + exitDuration);
+        root.dataset.intro = "done";
+        setPhase("done");
+      }, EXIT_MS);
+
+      try {
+        sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+      } catch {
+        // Penyimpanan diblokir browser: intro cukup diputar lagi nanti.
+      }
     };
 
-    if (prefersReducedMotion) {
-      setDisplayedText(INTRO_TEXT);
-      finishIntro(200, 300);
-    } else {
-      typingTimer = window.setInterval(() => {
-        characterIndex += 1;
+    const typing = window.setInterval(() => {
+      count += 1;
+      setLength(count);
+      if (count < INTRO_TEXT.length) return;
+      window.clearInterval(typing);
+      holdTimer = window.setTimeout(exit, HOLD_MS);
+    }, TYPE_MS);
 
-        setDisplayedText(INTRO_TEXT.slice(0, characterIndex));
-
-        if (characterIndex >= INTRO_TEXT.length) {
-          window.clearInterval(typingTimer);
-          finishIntro();
-        }
-      }, 145);
-    }
+    const skipEvents = ["pointerdown", "keydown", "wheel"] as const;
+    skipEvents.forEach((name) =>
+      window.addEventListener(name, exit, { passive: true }),
+    );
 
     return () => {
-      if (typingTimer) window.clearInterval(typingTimer);
-      if (holdTimer) window.clearTimeout(holdTimer);
-      if (exitTimer) window.clearTimeout(exitTimer);
-
-      document.body.style.overflow = originalOverflow;
+      window.clearInterval(typing);
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(exitTimer);
+      skipEvents.forEach((name) => window.removeEventListener(name, exit));
     };
   }, []);
 
-  if (!isVisible) {
-    return null;
-  }
-
-  const progress = displayedText.length / INTRO_TEXT.length;
-  const isComplete = displayedText === INTRO_TEXT;
+  if (phase === "done") return null;
 
   return (
     <div
-      className={`site-intro ${
-        phase === "exit" ? "site-intro--exit" : ""
-      }`}
+      className={`${styles.intro} ${phase === "exit" ? styles.exit : ""}`}
       aria-hidden="true"
     >
-      <div className="site-intro__grid" />
-      <div className="site-intro__scan" />
+      <div className={styles.content}>
+        <p className={styles.meta}>DYHEL_PORTFOLIO / BOOT_SEQUENCE</p>
 
-      <div className="site-intro__content">
-        <p className="site-intro__meta">
-          DYHEL_PORTFOLIO / BOOT_SEQUENCE
-        </p>
-
-        <div
-          className={`site-intro__text ${
-            isComplete ? "site-intro__text--complete" : ""
-          }`}
-        >
-          <span>{displayedText}</span>
-          <span className="site-intro__cursor" />
+        <div className={styles.text}>
+          <span>{INTRO_TEXT.slice(0, length)}</span>
+          <span className={styles.caret} />
         </div>
 
-        <div className="site-intro__progress">
+        <div className={styles.progress}>
           <span
-            style={{
-              transform: `scaleX(${progress})`,
-            }}
+            style={{ transform: `scaleX(${length / INTRO_TEXT.length})` }}
           />
         </div>
 
-        <div className="site-intro__footer">
-          <span>
-            [{String(displayedText.length).padStart(2, "0")}/
-            {String(INTRO_TEXT.length).padStart(2, "0")}]
-          </span>
-
-          <span>
-            {phase === "typing"
-              ? "LOADING_IDENTITY..."
-              : "IDENTITY_LOADED"}
-          </span>
-        </div>
+        <p className={styles.hint}>Klik atau scroll untuk lewati</p>
       </div>
     </div>
   );

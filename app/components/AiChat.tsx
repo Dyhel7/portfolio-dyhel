@@ -40,57 +40,70 @@ function makeMessage(
   };
 }
 
+function readHistory(): Message[] | null {
+  try {
+    const saved = JSON.parse(
+      window.localStorage.getItem(STORAGE_KEY) ?? "null",
+    ) as Message[] | null;
+
+    return Array.isArray(saved) && saved.length > 0
+      ? saved.slice(-MAX_LOCAL_MESSAGES)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function AiChat() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([WELCOME]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [storageReady, setStorageReady] = useState(false);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
 
-  const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
+    if (!historyLoaded) return;
+
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-
-      if (saved) {
-        const parsed = JSON.parse(saved) as Message[];
-
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setMessages(parsed.slice(-MAX_LOCAL_MESSAGES));
-        }
-      }
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(messages.slice(-MAX_LOCAL_MESSAGES)),
+      );
     } catch {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } finally {
-      setStorageReady(true);
+      // Penyimpanan penuh atau diblokir: chat tetap jalan tanpa riwayat.
     }
-  }, []);
-
-  useEffect(() => {
-    if (!storageReady) return;
-
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(messages.slice(-MAX_LOCAL_MESSAGES)),
-    );
-  }, [messages, storageReady]);
+  }, [messages, historyLoaded]);
 
   useEffect(() => {
     if (!open) return;
 
-    endRef.current?.scrollIntoView({
+    listRef.current?.scrollTo({
+      top: listRef.current.scrollHeight,
       behavior: "smooth",
-      block: "end",
     });
-
-    const timer = window.setTimeout(() => {
-      textareaRef.current?.focus();
-    }, 180);
-
-    return () => window.clearTimeout(timer);
   }, [open, loading, messages]);
+
+  useEffect(() => {
+    if (open && !loading) textareaRef.current?.focus({ preventScroll: true });
+  }, [open, loading]);
+
+  function openChat() {
+    if (!historyLoaded) {
+      const saved = readHistory();
+      if (saved) setMessages(saved);
+      setHistoryLoaded(true);
+    }
+    setOpen(true);
+  }
+
+  function closeChat() {
+    setOpen(false);
+    launcherRef.current?.focus({ preventScroll: true });
+  }
 
   async function send(text: string) {
     const clean = text.trim();
@@ -177,20 +190,24 @@ export default function AiChat() {
   function reset() {
     setMessages([WELCOME]);
     setInput("");
-    window.localStorage.removeItem(STORAGE_KEY);
   }
 
   return (
     <aside
       className={`${styles.chat} ${open ? styles.open : ""}`}
       aria-label="Dyhel AI chatbot berbasis Gemini"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") closeChat();
+      }}
     >
       <button
+        ref={launcherRef}
         type="button"
         className={styles.launcher}
+        aria-label={open ? "Tutup chat Dyhel AI" : "Buka chat Dyhel AI"}
         aria-expanded={open}
         aria-controls="dyhel-ai-panel"
-        onClick={() => setOpen((value) => !value)}
+        onClick={open ? closeChat : openChat}
       >
         <span className={styles.signal} aria-hidden="true">
           <i />
@@ -216,7 +233,7 @@ export default function AiChat() {
       <section
         id="dyhel-ai-panel"
         className={styles.panel}
-        aria-hidden={!open}
+        inert={!open}
       >
         <header className={styles.header}>
           <div className={styles.identity}>
@@ -235,7 +252,7 @@ export default function AiChat() {
 
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={closeChat}
               aria-label="Tutup chatbot"
             >
               ×
@@ -243,7 +260,11 @@ export default function AiChat() {
           </div>
         </header>
 
-        <div className={styles.messages} aria-live="polite">
+        <div
+          ref={listRef}
+          className={styles.messages}
+          aria-live="polite"
+        >
           {messages.map((message) => (
             <article
               key={message.id}
@@ -277,8 +298,6 @@ export default function AiChat() {
               </div>
             </article>
           )}
-
-          <div ref={endRef} />
         </div>
 
         {messages.length === 1 && (

@@ -1,0 +1,102 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, transparent, #000000 78%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    #000000;
+  background-size:
+    auto,
+    42px 42px,
+    42px 42px,
+    auto;
+  transition: opacity 650ms var(--ease-out);
+  /* Pengaman: intro tetap hilang walau skrip halaman gagal dimuat. */
+  animation: failsafe 0s 7s forwards;
+}
+
+:global(html:not([data-js])) .intro,
+:global(html[data-intro="done"]) .intro {
+  display: none;
+}
+
+.exit {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.content {
+  width: min(1100px, calc(100% - 32px));
+  text-align: center;
+  transition: transform 700ms var(--ease-out);
+}
+
+.exit .content {
+  transform: translateY(-14px);
+}
+
+.meta,
+.hint {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--dim);
+}
+
+.meta {
+  letter-spacing: 0.16em;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1em;
+  margin: 28px 0 42px;
+  font-family: var(--mono);
+  font-size: clamp(2.7rem, 13vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  white-space: nowrap;
+}
+
+.caret {
+  width: 0.075em;
+  height: 0.82em;
+  margin-left: 0.1em;
+  background: var(--ink);
+  animation: blink 720ms steps(1, end) infinite;
+}
+
+.progress {
+  width: min(540px, 78vw);
+  height: 1px;
+  margin: 0 auto 18px;
+  background: var(--line);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 95ms linear;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes failsafe {
+  to {
+    visibility: hidden;
+  }
+}

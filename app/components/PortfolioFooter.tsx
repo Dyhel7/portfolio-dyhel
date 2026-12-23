@@ -13,7 +13,7 @@ export default function PortfolioFooter({
   return (
     <footer className={styles.footer}>
       <div className={styles.footerLead}>
-        <p>// NEXT_DESTINATION</p>
+        <p>{"// NEXT_DESTINATION"}</p>
 
         <h2>
           {isWorkNext

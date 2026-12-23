@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Space_Mono } from "next/font/google";
-import Intro from "./components/Intro";
-import CustomCursor from "./components/CustomCursor";
-import "./globals.css";
 import AiChat from "./components/AiChat";
+import { BOOT_SCRIPT } from "./components/boot-script";
+import Intro from "./components/Intro";
+import PortfolioHeader from "./components/PortfolioHeader";
+import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -17,18 +18,10 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dyhel.my.id"),
   title: "Dyhel — Network Engineer Portfolio",
   description:
     "Portofolio Dyhel, NOC Support dan Network Engineer yang mempelajari MikroTik, GPON, FTTH, monitoring jaringan, dan OLT ZTE C320.",
-  keywords: [
-    "Dyhel",
-    "Network Engineer",
-    "NOC Support",
-    "MikroTik",
-    "GPON",
-    "FTTH",
-    "OLT ZTE C320",
-  ],
   authors: [{ name: "Dyhel" }],
   openGraph: {
     title: "Dyhel — Network Engineer Portfolio",
@@ -46,15 +39,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body
-  className={`${spaceGrotesk.variable} ${spaceMono.variable} antialiased`}
->
-  <CustomCursor />
-  <Intro />
-  {children}
-   <AiChat />
-</body>
+    <html
+      lang="id"
+      className={`${spaceGrotesk.variable} ${spaceMono.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
+      <body className="antialiased">
+        <Intro />
+        <PortfolioHeader />
+        {children}
+        <AiChat />
+      </body>
     </html>
   );
 }
