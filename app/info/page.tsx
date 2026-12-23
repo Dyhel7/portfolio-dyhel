@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PortfolioFooter from "../components/PortfolioFooter";
 import Reveal from "../components/Reveal";
 import { education, experiences, learningPath, profile } from "../data/portfolio";
 import ExperienceList from "./components/ExperienceList";
 import SkillExplorer from "./components/SkillExplorer";
 import styles from "./info.module.css";
+import portrait from "./portrait.webp";
 
 export const metadata: Metadata = {
   title: `Info — ${profile.name}`,
@@ -26,11 +28,14 @@ export default function InfoPage() {
 
         <div className={styles.introGrid}>
           <Reveal as="article" className={styles.portrait}>
-            <div className={styles.portraitGrid} />
-            <span className={styles.orbit} />
-            <span className={styles.letter}>D</span>
-            <span className={styles.signal}>)))</span>
-            <p>NETWORK / NOC / FTTH</p>
+            <Image
+              src={portrait}
+              alt={`Foto ${profile.name}`}
+              fill
+              priority
+              sizes="(max-width: 980px) 100vw, 55vw"
+            />
+            <p>{profile.name}</p>
           </Reveal>
 
           <Reveal as="article" className={styles.introStory}>
