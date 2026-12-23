@@ -5,6 +5,7 @@ import type {
   FormEvent,
   KeyboardEvent,
 } from "react";
+import { quickPrompts } from "../data/chat-prompts";
 import styles from "./ai-chat.module.css";
 
 type Message = {
@@ -19,12 +20,6 @@ const WELCOME: Message = {
   content:
     "Halo, saya Dyhel AI berbasis Gemini. Tanyakan tentang project, skill jaringan, MikroTik, FTTH, GPON, atau pengalaman NOC di portofolio ini.",
 };
-
-const QUICK_PROMPTS = [
-  "Apa skill utama Dyhel?",
-  "Jelaskan project FTTH",
-  "Apa tugas NOC Support?",
-];
 
 const STORAGE_KEY = "dyhel-gemini-chat-v2";
 const MAX_LOCAL_MESSAGES = 20;
@@ -313,7 +308,7 @@ export default function AiChat() {
 
         {messages.length === 1 && (
           <div className={styles.prompts}>
-            {QUICK_PROMPTS.map((prompt) => (
+            {quickPrompts.map((prompt) => (
               <button
                 key={prompt}
                 type="button"
