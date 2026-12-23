@@ -1,0 +1,345 @@
+.room {
+  --look-x: 0;
+  --look-y: 0;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: #070707;
+}
+
+.copy {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: clamp(72px, 9vw, 130px) 20px 0;
+  text-align: center;
+}
+
+.copy h2 {
+  margin: 0;
+  font-size: clamp(2.7rem, 7vw, 7rem);
+  font-weight: 540;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.copy p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* Sakelar */
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  width: 220px;
+  height: 96px;
+  margin-top: 18px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(
+    45deg,
+    #101010 0 8px,
+    #050505 8px 16px
+  );
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.switch i {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 7px;
+  width: calc(50% - 10px);
+  background:
+    linear-gradient(90deg, #050505 2px, transparent 2px 7px, #050505 7px 9px, transparent 9px 14px, #050505 14px 16px, transparent 16px)
+      center / 16px 34px no-repeat,
+    var(--ink);
+  clip-path: var(--chamfer);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+  transition: transform 380ms cubic-bezier(0.5, 1.6, 0.5, 1);
+}
+
+.switch:hover i {
+  transform: translateX(8px);
+}
+
+[data-on="true"] .switch i {
+  transform: translateX(calc(100% + 6px));
+}
+
+[data-on="true"] .switch:hover i {
+  transform: translateX(calc(100% - 2px));
+}
+
+/* Ruangan */
+.scene {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 48vw, 600px);
+}
+
+.solid,
+.unit,
+.desk {
+  fill: #0a0a0a;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 2;
+  transition: stroke 500ms ease;
+}
+
+.unit {
+  fill: #050505;
+  stroke-width: 1.5;
+}
+
+.vent,
+.stand {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 2;
+  transition: stroke 500ms ease;
+}
+
+[data-on="true"] :is(.solid, .desk, .stand) {
+  stroke: rgba(255, 255, 255, 0.85);
+}
+
+[data-on="true"] :is(.unit, .vent) {
+  stroke: rgba(255, 255, 255, 0.5);
+}
+
+/* Lapisan belakang bergeser berlawanan arah supaya ruangan terasa punya kedalaman. */
+.back {
+  transform: translate(
+    calc(var(--look-x) * -12px),
+    calc(var(--look-y) * -6px)
+  );
+  transition: transform 500ms var(--ease-out);
+}
+
+.beam {
+  fill: #ffffff;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+[data-on="true"] .beam {
+  opacity: 0.055;
+}
+
+.led {
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+[data-on="true"] .led {
+  fill: var(--ink);
+  animation:
+    power 260ms steps(2, end) calc(var(--i) * 90ms) backwards,
+    led 1.7s steps(1, end) calc(700ms + var(--i) * 170ms + var(--j) * 260ms)
+      infinite;
+}
+
+.screen,
+.bars {
+  opacity: 0;
+}
+
+[data-on="true"] :is(.screen, .bars) {
+  opacity: 1;
+  transition: opacity 300ms steps(3, end) 500ms;
+}
+
+.gridLines {
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+.trace {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+[data-on="true"] .trace {
+  animation: trace 3.2s linear 700ms infinite;
+}
+
+.bars rect {
+  fill: var(--ink);
+  transform: scaleY(0.2);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+[data-on="true"] .bars rect {
+  animation: bar 1.3s ease-in-out calc(var(--i) * -310ms) infinite alternate;
+}
+
+.cable {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 3;
+  stroke-dasharray: 8 10;
+}
+
+[data-on="true"] .cable {
+  stroke: var(--ink);
+  animation: cable 700ms linear infinite;
+}
+
+/* Robot */
+.head {
+  transform: translate(0, 16px) rotate(5deg);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 420ms var(--ease-out);
+}
+
+[data-on="true"] .head {
+  transform: translate(
+      calc(var(--look-x) * 12px),
+      calc(var(--look-y) * 8px)
+    )
+    rotate(calc(var(--look-x) * 5deg));
+}
+
+.antenna {
+  fill: #0a0a0a;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 2;
+}
+
+[data-on="true"] .antenna {
+  fill: var(--ink);
+  animation: led 1.4s steps(1, end) infinite;
+}
+
+.visor {
+  fill: #000000;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2;
+}
+
+.eyes {
+  fill: rgba(255, 255, 255, 0.5);
+  transition: transform 160ms var(--ease-out);
+}
+
+.eyes rect {
+  transform: scaleY(0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 260ms var(--ease-out) 600ms;
+}
+
+[data-on="true"] .eyes {
+  fill: var(--ink);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.75));
+  transform: translate(
+    calc(var(--look-x) * 26px),
+    calc(var(--look-y) * 14px)
+  );
+}
+
+[data-on="true"] .eyes rect {
+  transform: none;
+  animation: blink 4.6s linear 1.4s infinite;
+}
+
+.mouth {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 4;
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: #050505;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  transform: translateX(-50%);
+}
+
+[data-on="true"] .bubble {
+  color: var(--background);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+/* Tombol transparan di atas robot. */
+.poke {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  width: min(300px, 60%);
+  height: 66%;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translateX(-50%);
+}
+
+.poke:disabled {
+  cursor: default;
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink);
+  opacity: 0;
+  animation: ping 620ms var(--ease-out);
+}
+
+@keyframes power {
+  from { fill: rgba(255, 255, 255, 0.12); }
+}
+
+@keyframes led {
+  60% { fill: rgba(255, 255, 255, 0.18); }
+  75% { fill: var(--ink); }
+}
+
+@keyframes trace {
+  45%, 80% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+
+@keyframes bar {
+  to { transform: scaleY(1); }
+}
+
+@keyframes cable {
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.08); }
+}
+
+@keyframes ping {
+  from { opacity: 1; scale: 0.7; }
+  to { opacity: 0; scale: 1.25; }
+}

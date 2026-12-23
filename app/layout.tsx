@@ -55,6 +55,7 @@ export default function RootLayout({
         <PortfolioHeader />
         {children}
         <AiChat />
+        <div className="crt" aria-hidden="true" />
       </body>
     </html>
   );

@@ -1,0 +1,48 @@
+.box {
+  position: absolute;
+  inset: 0;
+}
+
+.box ul {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.box li {
+  position: absolute;
+  padding: 13px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius);
+  background: #0a0a0a;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.box li:hover,
+.box li[data-held] {
+  z-index: 1;
+  color: var(--background);
+  background: var(--ink);
+}
+
+.box li[data-held] {
+  cursor: grabbing;
+}
+
+.box p {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--dim);
+  pointer-events: none;
+}

@@ -15,14 +15,14 @@
   height: 58px;
   padding: 0 13px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius:var(--radius);
   color: var(--ink);
   background: rgba(10,10,10,.95);
   box-shadow: 0 20px 60px rgba(0,0,0,.55);
   transition: transform .2s ease,border-color .2s ease;
 }
 .launcher:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.36); }
-.signal { display:flex; gap:3px; align-items:end; width:30px; height:28px; padding:7px; border:1px solid var(--line); border-radius:8px; }
+.signal { display:flex; gap:3px; align-items:end; width:30px; height:28px; padding:7px; border:1px solid var(--line); border-radius:var(--radius); }
 .signal i { width:3px; border-radius:99px; background:var(--ink); animation:signal 1.4s ease-in-out infinite; }
 .signal i:nth-child(1){height:7px}.signal i:nth-child(2){height:13px;animation-delay:-.45s}.signal i:nth-child(3){height:9px;animation-delay:-.9s}
 .launcherText { display:flex; flex-direction:column; gap:3px; width:150px; margin:0 13px; overflow:hidden; text-align:left; white-space:nowrap; }
@@ -44,7 +44,7 @@
   height:min(590px,calc(100vh - 130px));
   overflow:hidden;
   border:1px solid var(--line);
-  border-radius:18px;
+  border-radius:var(--radius);
   color:var(--ink);
   background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),#0b0b0b;
   background-size:28px 28px;
@@ -63,7 +63,7 @@
 .header h2 { font-size:.78rem; font-weight:500; letter-spacing:.09em; }
 .header p { margin-top:4px; color:var(--dim); font-size:.66rem; letter-spacing:.1em; }
 .actions { display:flex; gap:7px; }
-.actions button { min-height:30px; padding:0 9px; border:1px solid var(--line); border-radius:7px; color:var(--muted); background:transparent; font:inherit; font-size:.66rem; cursor:pointer; }
+.actions button { min-height:30px; padding:0 9px; border:1px solid var(--line); border-radius:var(--radius); color:var(--muted); background:transparent; font:inherit; font-size:.66rem; cursor:pointer; }
 .actions button:last-child { width:30px; padding:0; font-size:1rem; }
 .actions button:hover { color:#050505; background:var(--ink); }
 
@@ -73,17 +73,17 @@
 .message p { width:fit-content; max-width:88%; margin:0; padding:11px 13px; border:1px solid var(--line); border-radius:4px 13px 13px 13px; color:#d0d0d0; background:rgba(255,255,255,.035); font-family:Arial,sans-serif; font-size:.84rem; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
 .user { justify-items:end; }
 .user>span { text-align:right; }
-.user p { border-radius:13px 4px 13px 13px; color:#050505; background:var(--ink); }
+.user p { border-radius:var(--radius); color:#050505; background:var(--ink); }
 .typing { display:flex; gap:5px; width:fit-content; padding:14px 16px; border:1px solid var(--line); border-radius:4px 13px 13px 13px; }
 .typing i { width:5px; height:5px; border-radius:50%; background:var(--muted); animation:typing 1.15s ease-in-out infinite; }
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 .prompts { display:flex; gap:7px; padding:0 16px 12px; overflow-x:auto; scrollbar-width:none; }
-.prompts button { flex:0 0 auto; padding:8px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:rgba(7,7,7,.85); font:inherit; font-size:.7rem; cursor:pointer; }
+.prompts button { flex:0 0 auto; padding:8px 10px; border:1px solid var(--line); border-radius:var(--radius); color:var(--muted); background:rgba(7,7,7,.85); font:inherit; font-size:.7rem; cursor:pointer; }
 .prompts button:hover { color:#050505; background:var(--ink); }
 .composer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; padding:12px 14px; border-top:1px solid var(--line); background:rgba(7,7,7,.92); }
-.composer textarea { width:100%; min-height:44px; max-height:120px; padding:12px; resize:none; outline:none; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:rgba(255,255,255,.035); font:inherit; font-size:.8rem; }
+.composer textarea { width:100%; min-height:44px; max-height:120px; padding:12px; resize:none; outline:none; border:1px solid var(--line); border-radius:var(--radius); color:var(--ink); background:rgba(255,255,255,.035); font:inherit; font-size:.8rem; }
 .composer textarea:focus { border-color:rgba(255,255,255,.42); }
-.composer button { min-width:76px; padding:0 12px; border:1px solid var(--ink); border-radius:9px; color:#050505; background:var(--ink); font:inherit; font-size:.7rem; cursor:pointer; }
+.composer button { min-width:76px; padding:0 12px; border:1px solid var(--ink); border-radius:var(--radius); color:#050505; background:var(--ink); font:inherit; font-size:.7rem; cursor:pointer; }
 .composer button:disabled,.composer textarea:disabled { opacity:.45; cursor:not-allowed; }
 .footer { display:flex; justify-content:space-between; padding:8px 15px 10px; color:var(--dim); background:rgba(7,7,7,.92); font-size:.64rem; letter-spacing:.08em; }
 
@@ -94,7 +94,7 @@
 @media (max-width:720px){
   .chat{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
   .composer textarea{font-size:1rem}
-  .launcher{justify-content:center;width:58px;padding:0;border-radius:50%}
+  .launcher{justify-content:center;width:58px;padding:0}
   .signal{border:0}.launcherText,.launcherIcon{display:none}
   .panel{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));left:12px;width:auto;height:min(620px,calc(100dvh - 170px));transform-origin:center bottom}
 }

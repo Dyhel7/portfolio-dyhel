@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import CyberText from "../../components/CyberText";
 import type { Experience } from "../../data/portfolio";
 import styles from "./experience.module.css";
 
@@ -25,7 +26,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
               >
                 <span className={styles.period}>{item.period}</span>
                 <span className={styles.title}>
-                  {item.company}
+                  <CyberText text={item.company} trigger="hover" />
                   <small>{item.role}</small>
                 </span>
                 <span className={styles.icon} aria-hidden="true" />

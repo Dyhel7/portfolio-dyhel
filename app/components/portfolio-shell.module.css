@@ -65,7 +65,7 @@
   width: 184px;
   padding: 5px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: rgba(10, 10, 10, 0.9);
   transform: translateX(-50%);
 }
@@ -77,8 +77,9 @@
   left: 5px;
   width: calc(50% - 5px);
   content: "";
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--ink);
+  clip-path: var(--chamfer);
   transition:
     transform 420ms var(--ease-out),
     opacity 180ms ease;
@@ -95,7 +96,7 @@
 .nav a {
   position: relative;
   padding: 9px 0;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-family: var(--mono);
   font-size: 0.74rem;
   color: var(--muted);
@@ -114,8 +115,22 @@
 .footer {
   width: min(1240px, calc(100% - 8vw));
   margin: 0 auto;
-  padding: 100px 0 120px;
-  border-top: 1px solid var(--line);
+  padding: 0 0 120px;
+}
+
+/* Blok putih penuh supaya ajakan pindah halaman terasa seperti layar dibalik. */
+.footerLead {
+  padding: clamp(28px, 5vw, 72px);
+  color: var(--background);
+  background: var(--ink);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 44px) 0,
+    100% 44px,
+    100% 100%,
+    44px 100%,
+    0 calc(100% - 44px)
+  );
 }
 
 .footerLead > p,
@@ -125,6 +140,10 @@
   font-size: 0.7rem;
   color: var(--dim);
   letter-spacing: 0.16em;
+}
+
+.footerLead > p {
+  color: #4a4a4a;
 }
 
 .footerLead h2 {
@@ -141,8 +160,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 24px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: solid var(--background);
+  border-width: 1px 0;
   font-size: clamp(1.2rem, 2.2vw, 2rem);
   transition:
     padding 220ms var(--ease-out),
@@ -153,8 +172,12 @@
 .nextLink:hover {
   padding-right: 18px;
   padding-left: 18px;
-  color: var(--background);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--background);
+}
+
+.nextLink:focus-visible {
+  outline-color: var(--background);
 }
 
 .nextLink i {
@@ -225,7 +248,7 @@
 
   .footer {
     width: calc(100% - 32px);
-    padding: 72px 0 110px;
+    padding: 0 0 110px;
   }
 
   .footerLead h2 {

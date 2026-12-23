@@ -21,7 +21,7 @@
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--panel);
   box-shadow:
     0 40px 120px rgba(0, 0, 0, 0.55),
@@ -58,8 +58,19 @@
 }
 
 .browserStatus {
+  display: flex;
+  gap: 9px;
+  align-items: center;
   justify-self: end;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.browserStatus i {
+  width: 7px;
+  height: 7px;
+  background: var(--ink);
+  animation: online 1.6s steps(1, end) infinite;
 }
 
 .hero {
@@ -88,6 +99,36 @@
     transparent 62%
   );
   transform: translate3d(300px, 240px, 0);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-family: var(--mono);
+}
+
+.fieldHint {
+  position: absolute;
+  bottom: 40px;
+  left: clamp(44px, 6vw, 96px);
+  z-index: 1;
+  max-width: 280px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.lastLine {
+  display: flex;
+  gap: 0.2em;
+}
+
+.nocSection {
+  margin-bottom: 120px;
 }
 
 .heroCopy,
@@ -181,18 +222,18 @@
   margin-bottom: 44px;
 }
 
-.sectionHeading p,
-.sectionHeading span {
+.sectionHeading > p,
+.sectionHeading > span {
   margin: 0;
 }
 
-.sectionHeading p {
+.sectionHeading > p {
   font-size: clamp(2.4rem, 5vw, 5rem);
   font-weight: 560;
   letter-spacing: -0.055em;
 }
 
-.sectionHeading span {
+.sectionHeading > span {
   font-family: var(--serif);
   font-size: clamp(2.4rem, 5vw, 5rem);
   font-style: italic;
@@ -207,7 +248,7 @@
 .projectCard {
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent 36%),
     #090909;
@@ -255,10 +296,16 @@
 .projectTags span {
   padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-family: var(--mono);
   font-size: 0.7rem;
   color: var(--muted);
+}
+
+@keyframes online {
+  60% {
+    opacity: 0.2;
+  }
 }
 
 @keyframes bounce {
@@ -275,6 +322,10 @@
   .hero {
     grid-template-columns: 1fr;
     padding: 44px 28px 90px;
+  }
+
+  .fieldHint {
+    display: none;
   }
 
   .heroMeta {
@@ -299,7 +350,7 @@
 
   .browserFrame {
     min-height: calc(100vh - 108px);
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
 
   .browserTop {
@@ -343,6 +394,6 @@
   }
 
   .projectCard {
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
 }

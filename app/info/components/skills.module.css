@@ -8,7 +8,7 @@
   min-height: 44px;
   padding: 0 18px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   color: var(--muted);
   background: transparent;
   font: inherit;
@@ -28,6 +28,7 @@
   color: var(--background);
   border-color: var(--ink);
   background: var(--ink);
+  clip-path: var(--chamfer);
 }
 
 .filters span {
@@ -55,7 +56,7 @@
 .skills li {
   padding: 13px 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--panel);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
   transition:
@@ -64,12 +65,13 @@
     opacity 420ms var(--ease-out);
 }
 
+.skills li:hover,
 .skills li[data-state="on"] {
   color: var(--background);
   background: var(--ink);
 }
 
-.skills li[data-state="off"] {
+.skills li[data-state="off"]:not(:hover) {
   opacity: 0.28;
 }
 

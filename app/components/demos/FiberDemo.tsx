@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import CyberText from "../CyberText";
 import DemoFrame from "./DemoFrame";
 import styles from "./fiber-demo.module.css";
 
@@ -106,6 +107,9 @@ export default function FiberDemo() {
       </div>
 
       <div className={styles.map}>
+        {scenarioIndex > 0 && (
+          <span key={scenarioIndex} className="surge" aria-hidden="true" />
+        )}
         <div className={styles.chain}>
           {nodes.map((item, index) => (
             <div key={item.id} className={styles.step}>
@@ -158,12 +162,16 @@ export default function FiberDemo() {
       >
         {node ? (
           <>
-            <h3>{node.label}</h3>
+            <h3>
+              <CyberText text={node.label} />
+            </h3>
             <p>{node.text}</p>
           </>
         ) : (
           <>
-            <h3>{scenario.title}</h3>
+            <h3>
+              <CyberText text={scenario.title} />
+            </h3>
             <dl>
               <div>
                 <dt>Artinya</dt>

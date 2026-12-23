@@ -11,6 +11,15 @@
   --mono: var(--font-space-mono), monospace;
   --serif: Georgia, "Times New Roman", serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 3px;
+  --chamfer: polygon(
+    9px 0,
+    100% 0,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    0 100%,
+    0 9px
+  );
 }
 
 html {
@@ -66,6 +75,131 @@ h3 {
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+  /* Sudut terpotong jangan ikut memotong garis fokus. */
+  clip-path: none !important;
+}
+
+/* Garis layar CRT di atas seluruh halaman. Tidak menangkap klik. */
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    rgba(0, 0, 0, 0.13) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.crt::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 220px;
+  content: "";
+  background: linear-gradient(
+    transparent,
+    rgba(255, 255, 255, 0.035),
+    transparent
+  );
+  animation: crt 9s linear infinite;
+}
+
+/* Siku di empat sudut panel, memanjang saat disentuh. */
+.hud {
+  --mark: 16px;
+  position: relative;
+}
+
+.hud:hover {
+  --mark: 54px;
+}
+
+.hud::before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 0,
+    linear-gradient(var(--ink) 0 0) 0 0,
+    linear-gradient(var(--ink) 0 0) 100% 0,
+    linear-gradient(var(--ink) 0 0) 100% 0,
+    linear-gradient(var(--ink) 0 0) 0 100%,
+    linear-gradient(var(--ink) 0 0) 0 100%,
+    linear-gradient(var(--ink) 0 0) 100% 100%,
+    linear-gradient(var(--ink) 0 0) 100% 100%;
+  background-repeat: no-repeat;
+  background-size:
+    var(--mark) 2px,
+    2px var(--mark);
+  transition: background-size 480ms var(--ease-out);
+}
+
+/* Garis pindai yang lewat sekali saat panel muncul dan saat disentuh. */
+.hud-scan::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+      transparent,
+      rgba(255, 255, 255, 0.07) 98%,
+      rgba(255, 255, 255, 0.7)
+    )
+    0 -160px / 100% 150px no-repeat;
+}
+
+[data-reveal="in"].hud-scan::after,
+[data-reveal="in"] .hud-scan::after {
+  animation: scan 1.3s 200ms ease-in-out;
+}
+
+.hud-scan.hud-scan:hover::after {
+  animation:
+    scan 1.3s 200ms ease-in-out,
+    scan-again 1.1s ease-in-out;
+}
+
+/* Gangguan layar singkat, dipasang ulang lewat key setiap kali dipicu. */
+.surge {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    rgba(255, 255, 255, 0.8) 0 2px,
+    transparent 2px 9px,
+    rgba(255, 255, 255, 0.3) 9px 13px,
+    transparent 13px 31px
+  );
+  animation: surge 400ms steps(1, end);
+}
+
+@keyframes crt {
+  from { transform: translateY(-220px); }
+  to { transform: translateY(100vh); }
+}
+
+@keyframes scan {
+  from { background-position: 0 -160px; }
+  to { background-position: 0 calc(100% + 160px); }
+}
+
+@keyframes scan-again {
+  from { background-position: 0 -160px; }
+  to { background-position: 0 calc(100% + 160px); }
+}
+
+@keyframes surge {
+  0% { opacity: 0.5; clip-path: inset(14% 0 74% 0); }
+  25% { opacity: 0.4; clip-path: inset(62% 0 22% 0); }
+  50% { opacity: 0.5; clip-path: inset(38% 0 54% 0); }
+  75% { opacity: 0.25; clip-path: inset(80% 0 6% 0); }
+  100% { opacity: 0; }
 }
 
 /*

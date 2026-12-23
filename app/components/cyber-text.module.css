@@ -1,0 +1,83 @@
+.text {
+  position: relative;
+}
+
+.glyph {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+.glyph::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  content: attr(data-glyph);
+  font-family: var(--mono);
+  font-size: 0.8em;
+  font-style: normal;
+  letter-spacing: 0;
+  opacity: 0.8;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Dua salinan teks yang dipotong tipis dan digeser. Hanya hitam putih. */
+.glitch {
+  display: block;
+  width: fit-content;
+}
+
+.glitch::before,
+.glitch::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  pointer-events: none;
+  opacity: 0;
+  animation: slice-a 7s steps(1, end) infinite;
+}
+
+.glitch::after {
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+  animation-name: slice-b;
+}
+
+.glitch:hover::before {
+  animation: burst-a 520ms steps(1, end);
+}
+
+.glitch:hover::after {
+  animation: burst-b 520ms steps(1, end);
+}
+
+@keyframes slice-a {
+  0%, 94%, 100% { opacity: 0; }
+  95% { opacity: 0.75; clip-path: inset(14% 0 68% 0); transform: translateX(-0.07em); }
+  96.5% { opacity: 0.75; clip-path: inset(58% 0 22% 0); transform: translateX(0.09em); }
+  98% { opacity: 0.75; clip-path: inset(36% 0 52% 0); transform: translateX(-0.04em); }
+}
+
+@keyframes slice-b {
+  0%, 94%, 100% { opacity: 0; }
+  95% { opacity: 0.9; clip-path: inset(62% 0 12% 0); transform: translateX(0.08em); }
+  96.5% { opacity: 0.9; clip-path: inset(20% 0 60% 0); transform: translateX(-0.06em); }
+  98% { opacity: 0.9; clip-path: inset(70% 0 8% 0); transform: translateX(0.05em); }
+}
+
+@keyframes burst-a {
+  0% { opacity: 0.8; clip-path: inset(10% 0 70% 0); transform: translateX(-0.1em); }
+  25% { opacity: 0.8; clip-path: inset(56% 0 20% 0); transform: translateX(0.12em); }
+  50% { opacity: 0.8; clip-path: inset(34% 0 50% 0); transform: translateX(-0.06em); }
+  75% { opacity: 0.8; clip-path: inset(74% 0 6% 0); transform: translateX(0.05em); }
+  100% { opacity: 0; }
+}
+
+@keyframes burst-b {
+  0% { opacity: 0.9; clip-path: inset(60% 0 14% 0); transform: translateX(0.11em); }
+  25% { opacity: 0.9; clip-path: inset(18% 0 62% 0); transform: translateX(-0.09em); }
+  50% { opacity: 0.9; clip-path: inset(72% 0 6% 0); transform: translateX(0.07em); }
+  75% { opacity: 0.9; clip-path: inset(40% 0 44% 0); transform: translateX(-0.04em); }
+  100% { opacity: 0; }
+}

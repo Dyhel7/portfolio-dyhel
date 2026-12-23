@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "../data/portfolio";
+import CyberText from "./CyberText";
 import styles from "./portfolio-shell.module.css";
 
 type PortfolioFooterProps = {
@@ -17,16 +18,24 @@ export default function PortfolioFooter({
         <p>{"// NEXT_DESTINATION"}</p>
 
         <h2>
-          {isWorkNext
-            ? "See the systems I’m building."
-            : "Read more about my journey."}
+          <CyberText
+            text={
+              isWorkNext
+                ? "See the systems I’m building."
+                : "Read more about my journey."
+            }
+            glitch
+          />
         </h2>
 
         <Link
           className={styles.nextLink}
           href={isWorkNext ? "/" : "/info"}
         >
-          <span>{isWorkNext ? "Open Work" : "Open Info"}</span>
+          <CyberText
+            text={isWorkNext ? "Open Work" : "Open Info"}
+            trigger="hover"
+          />
           <i>↗</i>
         </Link>
       </div>

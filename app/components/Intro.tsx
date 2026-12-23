@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { INTRO_STORAGE_KEY } from "./boot-script";
+import { INTRO_STORAGE_KEY, READY_EVENT } from "./boot-script";
 import styles from "./intro.module.css";
 
 const INTRO_TEXT = "//Ha_llo!";
@@ -30,8 +30,10 @@ export default function Intro() {
       window.clearInterval(typing);
       window.clearTimeout(holdTimer);
       setPhase("exit");
+      window.dispatchEvent(new Event(READY_EVENT));
       exitTimer = window.setTimeout(() => {
         root.dataset.intro = "done";
+        window.dispatchEvent(new Event(READY_EVENT));
         setPhase("done");
       }, EXIT_MS);
 

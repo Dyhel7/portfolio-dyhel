@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile } from "../data/portfolio";
+import CyberText from "./CyberText";
 import ScrollProgress from "./ScrollProgress";
 import styles from "./portfolio-shell.module.css";
 
@@ -21,7 +22,7 @@ export default function PortfolioHeader() {
 
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="Dyhel, ke halaman Work">
-          DYHEL.
+          <CyberText text="DYHEL." trigger="hover" />
         </Link>
 
         <div className={styles.headerLinks}>
@@ -30,9 +31,11 @@ export default function PortfolioHeader() {
             target="_blank"
             rel="noreferrer"
           >
-            GitHub
+            <CyberText text="GitHub" trigger="hover" />
           </a>
-          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={`mailto:${profile.email}`}>
+            <CyberText text="Email" trigger="hover" />
+          </a>
         </div>
       </header>
 
@@ -47,7 +50,7 @@ export default function PortfolioHeader() {
             href={page.href}
             aria-current={index === active ? "page" : undefined}
           >
-            {page.label}
+            <CyberText text={page.label} trigger="hover" />
           </Link>
         ))}
       </nav>

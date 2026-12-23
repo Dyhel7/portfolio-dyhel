@@ -48,7 +48,7 @@
 
 .devices [data-down="true"] {
   padding: 2px 9px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   color: var(--background);
   background: var(--ink);
   animation: alarm 1s steps(2, end) infinite;
@@ -60,6 +60,7 @@
 }
 
 .graph {
+  position: relative;
   min-width: 0;
   padding: 24px 0 0;
   border-right: 1px solid var(--line);
@@ -107,6 +108,24 @@
 /* Satu langkah grafik = 600 / 30 = 20 unit, bergeser selama satu detik. */
 .slide {
   animation: slide 1s linear;
+}
+
+/* Pita bahaya yang muncul selama gangguan belum selesai. */
+.hazard {
+  height: 0;
+  margin: -24px -24px 24px;
+  background: repeating-linear-gradient(
+      -45deg,
+      var(--ink) 0 10px,
+      #050505 10px 20px
+    )
+    0 0 / 28.28px 100%;
+  transition: height 320ms var(--ease-out);
+  animation: hazard 900ms linear infinite;
+}
+
+.hazard[data-active="true"] {
+  height: 16px;
 }
 
 .ticket {
@@ -168,11 +187,12 @@
 .action {
   min-height: 50px;
   border: 1px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius);
   color: var(--background);
   background: var(--ink);
   font: inherit;
   font-weight: 540;
+  clip-path: var(--chamfer);
   transition:
     color 240ms ease,
     background-color 240ms ease;
@@ -181,6 +201,12 @@
 .action:hover {
   color: var(--ink);
   background: transparent;
+}
+
+@keyframes hazard {
+  to {
+    background-position: 28.28px 0;
+  }
 }
 
 @keyframes slide {
@@ -230,5 +256,9 @@
 
   .ticket {
     padding: 18px 16px;
+  }
+
+  .hazard {
+    margin: -18px -16px 18px;
   }
 }

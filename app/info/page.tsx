@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import CyberText from "../components/CyberText";
 import PortfolioFooter from "../components/PortfolioFooter";
 import Reveal from "../components/Reveal";
 import { education, experiences, learningPath, profile } from "../data/portfolio";
 import ExperienceList from "./components/ExperienceList";
+import GlitchPhoto from "./components/GlitchPhoto";
 import SkillExplorer from "./components/SkillExplorer";
+import ToolPlayground from "./components/ToolPlayground";
 import styles from "./info.module.css";
 import portrait from "./portrait.webp";
 
@@ -22,23 +24,22 @@ export default function InfoPage() {
 
           <h1>
             I&apos;m passionate about building reliable systems that{" "}
-            <em>keep people connected.</em>
+            <em>
+              <CyberText text="keep people connected." />
+            </em>
           </h1>
         </Reveal>
 
         <div className={styles.introGrid}>
-          <Reveal as="article" className={styles.portrait}>
-            <Image
+          <Reveal as="article" className={`${styles.portrait} hud`}>
+            <GlitchPhoto
               src={portrait}
-              alt={`Foto ${profile.name}`}
-              fill
-              priority
-              sizes="(max-width: 980px) 100vw, 55vw"
+              name={profile.name}
+              role={profile.role}
             />
-            <p>{profile.name}</p>
           </Reveal>
 
-          <Reveal as="article" className={styles.introStory}>
+          <Reveal as="article" className={`${styles.introStory} hud hud-scan`}>
             <p className={styles.label}>CURRENTLY</p>
 
             <p>
@@ -63,7 +64,9 @@ export default function InfoPage() {
           <div className={styles.storyCopy}>
             <p className={styles.label}>MY BACKGROUND</p>
 
-            <h2>From multimedia to networks.</h2>
+            <h2>
+              <CyberText text="From multimedia to networks." glitch />
+            </h2>
 
             <p>
               Saya kuliah di bidang multimedia, lalu masuk ke dunia jaringan.
@@ -73,7 +76,9 @@ export default function InfoPage() {
             </p>
           </div>
 
-          <div className={`${styles.storyVisual} ${styles.topologyVisual}`}>
+          <div
+            className={`${styles.storyVisual} ${styles.topologyVisual} hud hud-scan`}
+          >
             <span>CORE</span>
             <i />
             <span>DIST</span>
@@ -90,7 +95,9 @@ export default function InfoPage() {
           <div className={styles.storyCopy}>
             <p className={styles.label}>WORKING IN A NOC</p>
 
-            <h2>Turning alarms into actions.</h2>
+            <h2>
+              <CyberText text="Turning alarms into actions." glitch />
+            </h2>
 
             <p>
               Saya memantau jaringan lewat RConfig dan Grafana. Saat ada
@@ -100,7 +107,9 @@ export default function InfoPage() {
             </p>
           </div>
 
-          <div className={`${styles.storyVisual} ${styles.consoleVisual}`}>
+          <div
+            className={`${styles.storyVisual} ${styles.consoleVisual} hud hud-scan`}
+          >
             <div>
               <span>08:12:04</span>
               <b>ONU-128 / LOS</b>
@@ -126,7 +135,9 @@ export default function InfoPage() {
           <div className={styles.storyCopy}>
             <p className={styles.label}>MAKING IT ALL HAPPEN</p>
 
-            <h2>Learning by building.</h2>
+            <h2>
+              <CyberText text="Learning by building." glitch />
+            </h2>
 
             <p>
               Di luar jam kerja saya membangun lab dengan MikroTik CHR,
@@ -135,7 +146,11 @@ export default function InfoPage() {
             </p>
           </div>
 
-          <div className={`${styles.storyVisual} ${styles.labVisual}`}>
+          <div
+            className={`${styles.storyVisual} ${styles.labVisual} hud hud-scan`}
+          >
+            <i />
+            <i />
             <span className={styles.labCenter}>LAB</span>
             <span className={styles.labNodeA}>CHR</span>
             <span className={styles.labNodeB}>WINBOX</span>
@@ -150,23 +165,30 @@ export default function InfoPage() {
           <div className={styles.storyCopy}>
             <p className={styles.label}>BEYOND NETWORKING</p>
 
-            <h2>I design things, too.</h2>
+            <h2>
+              <CyberText text="I design things, too." glitch />
+            </h2>
 
             <p>
               Di Diskominfo Kota Samarinda saya membuat infografis, banner,
               poster, dan konten media sosial, serta meliput dan menulis berita
-              kegiatan Pemkot. Kebiasaan itu terbawa saat saya menyusun laporan
-              dan dokumentasi jaringan.
+              kegiatan Pemkot.
             </p>
           </div>
 
-          <div className={`${styles.storyVisual} ${styles.spareVisual}`}>
-            <span>CANVA</span>
-            <span>PHOTOSHOP</span>
-            <span>PREMIERE</span>
-            <span>CAPCUT</span>
-            <span>FIGMA</span>
-            <span>BALSAMIQ</span>
+          <div
+            className={`${styles.storyVisual} hud hud-scan`}
+          >
+            <ToolPlayground
+              items={[
+                "Canva",
+                "Photoshop",
+                "Premiere",
+                "CapCut",
+                "Figma",
+                "Balsamiq",
+              ]}
+            />
           </div>
         </Reveal>
       </section>
@@ -174,7 +196,9 @@ export default function InfoPage() {
       <section className={styles.experienceSection}>
         <Reveal className={styles.sectionTitle}>
           <p>EXPERIENCE</p>
-          <h2>Where I&apos;ve worked.</h2>
+          <h2>
+              <CyberText text="Where I’ve worked." glitch />
+            </h2>
         </Reveal>
 
         <Reveal>
@@ -185,7 +209,9 @@ export default function InfoPage() {
       <section className={styles.skillSection}>
         <Reveal className={styles.sectionTitle}>
           <p>SKILLS</p>
-          <h2>What I work with.</h2>
+          <h2>
+              <CyberText text="What I work with." glitch />
+            </h2>
         </Reveal>
 
         <Reveal>
@@ -194,7 +220,7 @@ export default function InfoPage() {
       </section>
 
       <section className={styles.capabilities}>
-        <Reveal as="article" className={styles.panel}>
+        <Reveal as="article" className={`${styles.panel} hud hud-scan`}>
           <p className={styles.label}>EDUCATION</p>
 
           {education.map((item) => (
@@ -216,7 +242,7 @@ export default function InfoPage() {
           ))}
         </Reveal>
 
-        <Reveal as="article" className={styles.panel} delay={90}>
+        <Reveal as="article" className={`${styles.panel} hud hud-scan`} delay={90}>
           <p className={styles.label}>LEARNING PATH</p>
 
           <ol className={styles.path}>

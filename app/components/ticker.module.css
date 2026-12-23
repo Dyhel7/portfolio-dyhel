@@ -1,0 +1,36 @@
+.ticker {
+  overflow: hidden;
+  color: var(--background);
+  background: var(--ink);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: run 46s linear infinite;
+}
+
+.track p {
+  display: flex;
+  flex: none;
+  margin: 0;
+}
+
+.track span {
+  padding: 17px 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.track i {
+  margin: 0 26px;
+  font-family: var(--mono);
+  font-style: normal;
+  opacity: 0.55;
+}
+
+@keyframes run {
+  to { transform: translateX(-50%); }
+}

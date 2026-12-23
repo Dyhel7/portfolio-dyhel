@@ -1,10 +1,15 @@
+import CyberText from "./components/CyberText";
 import FiberDemo from "./components/demos/FiberDemo";
 import MonitorDemo from "./components/demos/MonitorDemo";
 import RouterDemo from "./components/demos/RouterDemo";
+import HudClock from "./components/HudClock";
+import NocBot from "./components/NocBot";
 import PointerGlow from "./components/PointerGlow";
 import PortfolioFooter from "./components/PortfolioFooter";
 import Reveal from "./components/Reveal";
-import { profile, projects } from "./data/portfolio";
+import SignalField from "./components/SignalField";
+import Ticker from "./components/Ticker";
+import { profile, projects, skillGroups } from "./data/portfolio";
 import styles from "./page.module.css";
 
 const demos = {
@@ -17,7 +22,7 @@ export default function WorkPage() {
   return (
     <main className={styles.page}>
       <section id="top" className={styles.heroSection}>
-        <article className={styles.browserFrame}>
+        <article className={`${styles.browserFrame} hud`}>
           <div className={styles.browserTop}>
             <div className={styles.browserDots}>
               <span />
@@ -25,20 +30,24 @@ export default function WorkPage() {
               <span />
             </div>
             <p>dyhel.my.id — work</p>
-            <span className={styles.browserStatus}>ONLINE</span>
+            <HudClock className={styles.browserStatus} />
           </div>
 
           <div className={styles.hero}>
             <PointerGlow className={styles.glow} />
+            <SignalField className={styles.field} />
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>{profile.name} / {profile.role}</p>
 
               <h1>
-                I build reliable
-                <br />
-                networks, systems
-                <br />
-                &amp; <em>stories.</em>
+                <CyberText text="I build reliable" glitch />{" "}
+                <CyberText text="networks, systems" glitch />{" "}
+                <span className={styles.lastLine}>
+                  &amp;{" "}
+                  <em>
+                    <CyberText text="stories." glitch />
+                  </em>
+                </span>
               </h1>
             </div>
 
@@ -48,6 +57,10 @@ export default function WorkPage() {
                 D4 Teknik Informatika Multimedia Politeknik Negeri Samarinda.
               </p>
             </div>
+
+            <p className={styles.fieldHint}>
+              Klik di mana saja untuk kirim sinyal
+            </p>
 
             <a
               className={styles.scrollCue}
@@ -61,10 +74,14 @@ export default function WorkPage() {
         </article>
       </section>
 
+      <Ticker items={skillGroups.slice(0, 2).flatMap((group) => group.skills)} />
+
       <section id="selected-work" className={styles.workSection}>
         <article className={styles.sectionShell}>
           <div className={styles.sectionHeading}>
-            <p>Selected Work</p>
+            <p>
+              <CyberText text="Selected Work" glitch />
+            </p>
             <span>&apos;26</span>
           </div>
 
@@ -75,13 +92,15 @@ export default function WorkPage() {
               return (
                 <Reveal
                   as="article"
-                  className={styles.projectCard}
+                  className={`${styles.projectCard} hud hud-scan`}
                   key={project.title}
                 >
                   <p className={styles.projectNumber}>
                     {String(index + 1).padStart(2, "0")}
                   </p>
-                  <h2>{project.title}</h2>
+                  <h2>
+                    <CyberText text={project.title} />
+                  </h2>
 
                   <div className={styles.projectMeta}>
                     <p>{project.context}</p>
@@ -100,6 +119,10 @@ export default function WorkPage() {
             })}
           </div>
         </article>
+      </section>
+
+      <section className={styles.nocSection} aria-label="Ruang NOC interaktif">
+        <NocBot />
       </section>
 
       <PortfolioFooter nextPage="info" />

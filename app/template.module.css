@@ -8,3 +8,27 @@
     translate: 0 14px;
   }
 }
+
+/* Garis pindai yang turun sekali setiap pindah halaman. */
+.sweep {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 34vh;
+  pointer-events: none;
+  opacity: 0;
+  border-bottom: 2px solid var(--ink);
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.12));
+  animation: sweep 720ms cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+@keyframes sweep {
+  from {
+    opacity: 1;
+    transform: translateY(-34vh);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(102vh);
+  }
+}

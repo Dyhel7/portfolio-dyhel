@@ -140,7 +140,8 @@ export default function MonitorDemo() {
           ))}
         </div>
 
-        <div className={styles.graph}>
+        <div className={styles.graph} data-down={offline(selected)}>
+          {offline(selected) && <span className="surge" aria-hidden="true" />}
           <p>
             {device.metric} <b>{reading}</b>
           </p>
@@ -169,6 +170,11 @@ export default function MonitorDemo() {
         </div>
 
         <div className={styles.ticket}>
+          <span
+            className={styles.hazard}
+            data-active={isDown(step)}
+            aria-hidden="true"
+          />
           <div className={styles.track} aria-hidden="true">
             {steps.slice(1).map((item, index) => (
               <i key={item.log} data-done={step > index} />

@@ -1,3 +1,6 @@
+/* Dikirim saat intro mulai menghilang, supaya teks hero baru di-decode. */
+export const READY_EVENT = "dyhel:ready";
+
 export const INTRO_STORAGE_KEY = "dyhel-intro-played";
 
 /*

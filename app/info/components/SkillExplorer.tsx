@@ -39,9 +39,10 @@ export default function SkillExplorer() {
 
       <ul className={styles.skills}>
         {skillGroups.flatMap((group, index) =>
-          group.skills.map((skill) => (
+          group.skills.map((skill, order) => (
             <li
               key={skill}
+              style={{ transitionDelay: `${active === index ? order * 45 : 0}ms` }}
               data-state={
                 active === null ? "idle" : active === index ? "on" : "off"
               }
