@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { profile } from "../data/portfolio";
 import ScrollProgress from "./ScrollProgress";
 import styles from "./portfolio-shell.module.css";
 
@@ -25,13 +26,13 @@ export default function PortfolioHeader() {
 
         <div className={styles.headerLinks}>
           <a
-            href="https://github.com/dyhel7"
+            href={profile.github}
             target="_blank"
             rel="noreferrer"
           >
             GitHub
           </a>
-          <a href="mailto:heldy@salam.net.id">Email</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
         </div>
       </header>
 

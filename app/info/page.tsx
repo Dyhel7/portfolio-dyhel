@@ -1,55 +1,15 @@
+import type { Metadata } from "next";
 import PortfolioFooter from "../components/PortfolioFooter";
 import Reveal from "../components/Reveal";
+import { education, experiences, learningPath, profile } from "../data/portfolio";
+import ExperienceList from "./components/ExperienceList";
+import SkillExplorer from "./components/SkillExplorer";
 import styles from "./info.module.css";
 
-const experiences = [
-  {
-    company: "PT. Swajasa Lintas Media",
-    role: "NOC Support",
-    period: "2026 — Present",
-    description:
-      "Monitoring router, OLT, dan ONU pelanggan; membuat tiket gangguan; membantu provisioning ONU baru; serta melakukan koordinasi penanganan dengan tim terkait.",
-  },
-  {
-    company: "Personal Network Lab",
-    role: "Network Engineering Learner",
-    period: "2026 — Present",
-    description:
-      "Membangun lab MikroTik CHR untuk mempraktikkan routing, switching, firewall, DHCP, DNS, PPPoE, VPN, dan troubleshooting jaringan.",
-  },
-  {
-    company: "Politeknik Negeri Samarinda",
-    role: "Fresh Graduate",
-    period: "Completed",
-    description:
-      "Membangun dasar teknis dan pola berpikir sistematis yang menjadi fondasi untuk belajar jaringan ISP dan infrastruktur telekomunikasi.",
-  },
-];
-
-const skills = [
-  "MikroTik RouterOS",
-  "Routing & Switching",
-  "Firewall",
-  "TCP/IP",
-  "DNS & DHCP",
-  "PPPoE",
-  "GPON",
-  "FTTH",
-  "OLT ZTE C320",
-  "Fiber Optic",
-  "RConfig",
-  "Troubleshooting",
-];
-
-const learning = [
-  "Fundamental Networking",
-  "MikroTik MTCNA",
-  "Monitoring NOC",
-  "GPON & Optical Budget",
-  "OLT ZTE C320",
-  "OSPF",
-  "BGP — Next",
-];
+export const metadata: Metadata = {
+  title: `Info — ${profile.name}`,
+  description: `Pengalaman, pendidikan, dan skill ${profile.name}, ${profile.role} di ${profile.company}.`,
+};
 
 export default function InfoPage() {
   return (
@@ -77,16 +37,15 @@ export default function InfoPage() {
             <p className={styles.label}>CURRENTLY</p>
 
             <p>
-              Saya merupakan Fresh Graduate Politeknik Negeri Samarinda dan
-              saat ini bekerja sebagai NOC Support. Fokus saya adalah memahami
-              bagaimana jaringan ISP dibangun, dimonitor, dan dipulihkan saat
-              terjadi gangguan.
+              Saya {profile.name}, biasa dipanggil {profile.nickname}. Saat ini
+              saya bekerja sebagai {profile.role} di {profile.company}:
+              memantau jaringan, menangani tiket gangguan, dan memastikan
+              layanan pelanggan kembali normal.
             </p>
 
             <p>
-              Saya sedang memperdalam MikroTik, routing, switching, GPON,
-              FTTH, optical power, OLT ZTE C320, serta proses troubleshooting
-              pelanggan dari sisi NOC sampai tim lapangan.
+              Saya lulusan D4 Teknik Informatika Multimedia Politeknik Negeri
+              Samarinda dengan pengalaman di IT support dan multimedia.
             </p>
           </Reveal>
         </div>
@@ -97,16 +56,15 @@ export default function InfoPage() {
           <div className={styles.storyIndex}>01</div>
 
           <div className={styles.storyCopy}>
-            <p className={styles.label}>MY BACKGROUND IN NETWORKING</p>
+            <p className={styles.label}>MY BACKGROUND</p>
 
-            <h2>Starting from fundamentals.</h2>
+            <h2>From multimedia to networks.</h2>
 
             <p>
-              Perjalanan saya dimulai dari memahami LAN, WAN, TCP/IP, OSI,
-              subnetting, DNS, DHCP, ARP, router, switch, firewall, dan
-              perangkat jaringan lainnya. Fundamental tersebut membantu saya
-              membaca masalah bukan hanya dari gejalanya, tetapi dari alur
-              komunikasi antarperangkat.
+              Saya kuliah di bidang multimedia, lalu masuk ke dunia jaringan.
+              Saya memulainya dari fundamental: LAN, WAN, TCP/IP, subnetting,
+              DNS, dan DHCP. Dasar itu membantu saya membaca gangguan dari alur
+              komunikasi antarperangkat, bukan hanya dari gejalanya.
             </p>
           </div>
 
@@ -125,15 +83,15 @@ export default function InfoPage() {
           <div className={styles.storyIndex}>02</div>
 
           <div className={styles.storyCopy}>
-            <p className={styles.label}>THIS THING CALLED NOC?</p>
+            <p className={styles.label}>WORKING IN A NOC</p>
 
             <h2>Turning alarms into actions.</h2>
 
             <p>
-              Di NOC, saya belajar bahwa status LOS, Dying Gasp, Offline, atau
-              redaman tinggi bukan sekadar tulisan di layar. Setiap status
-              perlu dikaitkan dengan daya perangkat, jalur fiber, konektor,
-              splitter, ODP, ONU, serta riwayat gangguan pelanggan.
+              Saya memantau jaringan lewat RConfig dan Grafana. Saat ada
+              alarm, saya mengecek status ONU dan redaman optik, meneruskannya
+              ke teknisi lapangan bila perlu, lalu memastikan layanan benar-benar
+              normal sebelum tiket ditutup.
             </p>
           </div>
 
@@ -166,10 +124,9 @@ export default function InfoPage() {
             <h2>Learning by building.</h2>
 
             <p>
-              Saya menggunakan MikroTik CHR, VirtualBox, Winbox, RConfig,
-              MixRadius, dan dokumentasi OLT untuk mengubah teori menjadi
-              praktik. Saya membangun lab, melakukan konfigurasi, menguji
-              koneksi, membaca log, dan mendokumentasikan hasilnya.
+              Di luar jam kerja saya membangun lab dengan MikroTik CHR,
+              VirtualBox, dan Winbox. Saya melakukan konfigurasi, menguji
+              koneksi, membaca log, lalu mendokumentasikan hasilnya.
             </p>
           </div>
 
@@ -186,24 +143,25 @@ export default function InfoPage() {
           <div className={styles.storyIndex}>04</div>
 
           <div className={styles.storyCopy}>
-            <p className={styles.label}>IN MY SPARE TIME</p>
+            <p className={styles.label}>BEYOND NETWORKING</p>
 
-            <h2>Still exploring technology.</h2>
+            <h2>I design things, too.</h2>
 
             <p>
-              Di luar pekerjaan, saya mengembangkan portofolio ini, mencoba
-              simulasi jaringan, mempelajari materi baru, memperbaiki desain
-              web, serta mendokumentasikan progres agar dapat melihat sejauh
-              mana kemampuan saya berkembang.
+              Di Diskominfo Kota Samarinda saya membuat infografis, banner,
+              poster, dan konten media sosial, serta meliput dan menulis berita
+              kegiatan Pemkot. Kebiasaan itu terbawa saat saya menyusun laporan
+              dan dokumentasi jaringan.
             </p>
           </div>
 
           <div className={`${styles.storyVisual} ${styles.spareVisual}`}>
-            <span>LEARN</span>
-            <span>BUILD</span>
-            <span>TEST</span>
-            <span>DOCUMENT</span>
-            <span>REPEAT</span>
+            <span>CANVA</span>
+            <span>PHOTOSHOP</span>
+            <span>PREMIERE</span>
+            <span>CAPCUT</span>
+            <span>FIGMA</span>
+            <span>BALSAMIQ</span>
           </div>
         </Reveal>
       </section>
@@ -211,55 +169,56 @@ export default function InfoPage() {
       <section className={styles.experienceSection}>
         <Reveal className={styles.sectionTitle}>
           <p>EXPERIENCE</p>
-          <h2>Where I&apos;ve been learning.</h2>
+          <h2>Where I&apos;ve worked.</h2>
         </Reveal>
 
-        <div className={styles.experienceList}>
-          {experiences.map((experience, index) => (
-              <Reveal
-                as="article"
-                key={`${experience.company}-${experience.role}`}
-                delay={index * 90}
-              >
-                <p>{experience.period}</p>
+        <Reveal>
+          <ExperienceList items={experiences} />
+        </Reveal>
+      </section>
 
-                <div>
-                  <h3>{experience.company}</h3>
-                  <span>{experience.role}</span>
-                </div>
+      <section className={styles.skillSection}>
+        <Reveal className={styles.sectionTitle}>
+          <p>SKILLS</p>
+          <h2>What I work with.</h2>
+        </Reveal>
 
-                <p>{experience.description}</p>
-              </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <SkillExplorer />
+        </Reveal>
       </section>
 
       <section className={styles.capabilities}>
-        <Reveal as="article" className={styles.skillPanel}>
-          <p className={styles.label}>CAPABILITIES</p>
+        <Reveal as="article" className={styles.panel}>
+          <p className={styles.label}>EDUCATION</p>
 
-          <div>
-            {skills.map((skill, index) => (
-              <span key={skill}>
-                <i>{String(index + 1).padStart(2, "0")}</i>
-                {skill}
-                <b>↗</b>
-              </span>
-            ))}
-          </div>
+          {education.map((item) => (
+            <div key={item.school} className={styles.school}>
+              <div>
+                <h3>{item.school}</h3>
+                <p>{item.program}</p>
+                {item.detail && <p>{item.detail}</p>}
+                <time>{item.period}</time>
+              </div>
+
+              {item.score && (
+                <p className={styles.score}>
+                  <b>{item.score}</b>
+                  {item.scoreLabel}
+                </p>
+              )}
+            </div>
+          ))}
         </Reveal>
 
-        <Reveal as="article" className={styles.learningPanel}>
+        <Reveal as="article" className={styles.panel} delay={90}>
           <p className={styles.label}>LEARNING PATH</p>
 
-          <div>
-            {learning.map((item, index) => (
-              <span key={item}>
-                <i>{String(index + 1).padStart(2, "0")}</i>
-                {item}
-              </span>
+          <ol className={styles.path}>
+            {learningPath.map((item) => (
+              <li key={item}>{item}</li>
             ))}
-          </div>
+          </ol>
         </Reveal>
       </section>
 

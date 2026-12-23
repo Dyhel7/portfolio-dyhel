@@ -1,0 +1,92 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  transition:
+    color 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.filters button:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.filters button[aria-pressed="true"] {
+  color: var(--background);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.filters span {
+  margin-left: 5px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  opacity: 0.75;
+}
+
+.note {
+  margin: 22px 0 30px;
+  color: var(--muted);
+}
+
+/* Skill yang tidak dipilih diredupkan, bukan dihapus, agar susunan tidak melompat. */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  padding: 13px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  transition:
+    color 420ms var(--ease-out),
+    background-color 420ms var(--ease-out),
+    opacity 420ms var(--ease-out);
+}
+
+.skills li[data-state="on"] {
+  color: var(--background);
+  background: var(--ink);
+}
+
+.skills li[data-state="off"] {
+  opacity: 0.28;
+}
+
+@media (max-width: 720px) {
+  .filters {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters button {
+    flex: none;
+  }
+
+  .skills li {
+    padding: 11px 15px;
+  }
+}

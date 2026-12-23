@@ -10,6 +10,7 @@
 .intro,
 .storySection,
 .experienceSection,
+.skillSection,
 .capabilities {
   width: min(1240px, calc(100% - 8vw));
   margin: 0 auto;
@@ -54,8 +55,7 @@
 .portrait,
 .introStory,
 .storyVisual,
-.skillPanel,
-.learningPanel {
+.panel {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #090909;
@@ -338,52 +338,8 @@
   letter-spacing: -0.065em;
 }
 
-.experienceList {
-  border-top: 1px solid var(--line);
-}
-
-.experienceList article {
-  display: grid;
-  grid-template-columns: minmax(130px, 0.35fr) minmax(250px, 0.65fr) minmax(300px, 1fr);
-  gap: 36px;
-  padding: 35px 0;
-  border-bottom: 1px solid var(--line);
-  transition:
-    padding 200ms ease,
-    color 180ms ease,
-    background-color 180ms ease;
-}
-
-.experienceList article:hover {
-  padding-right: 18px;
-  padding-left: 18px;
-  color: #050505;
-  background: white;
-}
-
-.experienceList article > p {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  line-height: 1.7;
-  color: var(--muted);
-}
-
-.experienceList article:hover > p {
-  color: #4d4d4d;
-}
-
-.experienceList h3 {
-  margin: 0;
-  font-size: clamp(1.3rem, 2.4vw, 2rem);
-}
-
-.experienceList span {
-  display: block;
-  margin-top: 7px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--dim);
+.skillSection {
+  padding-bottom: 125px;
 }
 
 .capabilities {
@@ -393,63 +349,93 @@
   padding-bottom: 130px;
 }
 
-.skillPanel,
-.learningPanel {
+.panel {
   padding: clamp(26px, 3vw, 40px);
 }
 
-.skillPanel > div,
-.learningPanel > div {
+.school {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
   margin-top: 28px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
 }
 
-.skillPanel span,
-.learningPanel span {
-  display: grid;
-  grid-template-columns: 40px 1fr auto;
-  gap: 10px;
-  align-items: center;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-  transition:
-    padding 180ms ease,
-    color 180ms ease,
-    background-color 180ms ease;
+.school h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 540;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-.learningPanel span {
-  grid-template-columns: 40px 1fr;
+.school p {
+  margin: 0 0 4px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
-.skillPanel span:hover,
-.learningPanel span:hover {
-  padding-right: 10px;
-  padding-left: 10px;
-  color: #050505;
-  background: white;
-}
-
-.skillPanel i,
-.learningPanel i {
+.school time {
+  display: block;
+  margin-top: 12px;
   font-family: var(--mono);
-  font-size: 0.7rem;
-  font-style: normal;
-  color: var(--dim);
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
-.skillPanel b {
-  font-weight: 400;
-  opacity: 0;
-  transform: translate(-8px, 8px);
-  transition:
-    opacity 180ms ease,
-    transform 180ms ease;
+.school .score {
+  flex: none;
+  font-size: 0.85rem;
+  text-align: right;
 }
 
-.skillPanel span:hover b {
-  opacity: 1;
-  transform: translate(0);
+.score b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.path {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path li {
+  position: relative;
+  padding: 0 0 22px 30px;
+  font-size: 1.05rem;
+}
+
+.path li::before {
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  content: "";
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+.path li:not(:last-child)::after {
+  position: absolute;
+  top: calc(0.45em + 13px);
+  bottom: calc(-0.45em + 4px);
+  left: 4px;
+  width: 1px;
+  content: "";
+  background: var(--line);
+}
+
+.path li:last-child {
+  padding-bottom: 0;
 }
 
 @keyframes orbit {
@@ -469,22 +455,15 @@
   .storyVisual {
     grid-column: 2;
   }
-
-  .experienceList article {
-    grid-template-columns: 130px 1fr;
-  }
-
-  .experienceList article > p:last-child {
-    grid-column: 2;
-  }
 }
 
 @media (max-width: 640px) {
   .intro,
   .storySection,
   .experienceSection,
+  .skillSection,
   .capabilities {
-    width: calc(100% - 28px);
+    width: calc(100% - 32px);
   }
 
   .intro {
@@ -555,15 +534,6 @@
     width: 62px;
     height: 62px;
     font-size: 0.7rem;
-  }
-
-  .experienceList article {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .experienceList article > p:last-child {
-    grid-column: 1;
   }
 }
 

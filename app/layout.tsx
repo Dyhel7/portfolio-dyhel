@@ -4,6 +4,7 @@ import AiChat from "./components/AiChat";
 import { BOOT_SCRIPT } from "./components/boot-script";
 import Intro from "./components/Intro";
 import PortfolioHeader from "./components/PortfolioHeader";
+import { profile } from "./data/portfolio";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -17,19 +18,20 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
+const title = `${profile.name} (${profile.nickname}) — ${profile.role}`;
+const description = `Portofolio ${profile.name}, ${profile.role} di ${profile.company}. Monitoring jaringan, FTTH, GPON, MikroTik, serta desain dan multimedia.`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dyhel.my.id"),
-  title: "Dyhel — Network Engineer Portfolio",
-  description:
-    "Portofolio Dyhel, NOC Support dan Network Engineer yang mempelajari MikroTik, GPON, FTTH, monitoring jaringan, dan OLT ZTE C320.",
-  authors: [{ name: "Dyhel" }],
+  metadataBase: new URL(profile.siteUrl),
+  title,
+  description,
+  authors: [{ name: profile.name, url: profile.siteUrl }],
   openGraph: {
-    title: "Dyhel — Network Engineer Portfolio",
-    description:
-      "Portofolio Network Engineer, MikroTik, GPON, FTTH, dan NOC Support.",
+    title,
+    description,
     type: "website",
     locale: "id_ID",
-    siteName: "Dyhel Portfolio",
+    siteName: `Portofolio ${profile.nickname}`,
   },
 };
 

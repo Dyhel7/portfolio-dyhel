@@ -1,38 +1,6 @@
 import PortfolioFooter from "./components/PortfolioFooter";
+import { profile, projects } from "./data/portfolio";
 import styles from "./page.module.css";
-
-const projects = [
-  {
-    code: "01",
-    title: "MikroTik CHR Network Lab",
-    year: "2026",
-    company: "Personal Lab",
-    summary:
-      "Simulasi routing, DHCP, firewall, NAT, dan PPPoE menggunakan MikroTik CHR, VirtualBox, serta Winbox.",
-    tags: ["RouterOS", "MikroTik", "Routing"],
-    visual: "router",
-  },
-  {
-    code: "02",
-    title: "FTTH Network Documentation",
-    year: "2026",
-    company: "ISP Infrastructure",
-    summary:
-      "Dokumentasi alur jaringan dari router core, distribusi, OLT, OTB, ODC, ODP hingga ONU pelanggan.",
-    tags: ["FTTH", "GPON", "OLT ZTE C320"],
-    visual: "fiber",
-  },
-  {
-    code: "03",
-    title: "Network Device Monitoring",
-    year: "2026",
-    company: "NOC Operations",
-    summary:
-      "Monitoring router, OLT, dan ONU menggunakan RConfig untuk membantu identifikasi LOS, Dying Gasp, dan gangguan jaringan.",
-    tags: ["RConfig", "Monitoring", "NOC"],
-    visual: "monitor",
-  },
-];
 
 function ProjectVisual({ type }: { type: string }) {
   if (type === "fiber") {
@@ -132,7 +100,7 @@ export default function WorkPage() {
 
           <div className={styles.hero}>
             <div className={styles.heroCopy}>
-              <p className={styles.eyebrow}>NETWORK ENGINEER / NOC SUPPORT</p>
+              <p className={styles.eyebrow}>{profile.name} / {profile.role}</p>
 
               <h1>
                 I build reliable
@@ -145,11 +113,8 @@ export default function WorkPage() {
 
             <div className={styles.heroMeta}>
               <p>
-                NOC Support based in Indonesia.
-                <br />
-                Learning MikroTik, routing, GPON,
-                <br />
-                FTTH, and ISP infrastructure.
+                {profile.role} di {profile.company}, {profile.location}. Lulusan
+                D4 Teknik Informatika Multimedia Politeknik Negeri Samarinda.
               </p>
             </div>
 
@@ -173,24 +138,21 @@ export default function WorkPage() {
           </div>
 
           <div className={styles.projects}>
-            {projects.map((project) => (
-              <article className={styles.projectCard} key={project.code}>
+            {projects.map((project, index) => (
+              <article className={styles.projectCard} key={project.title}>
                 <div className={styles.projectTop}>
                   <div>
-                    <p className={styles.projectNumber}>{project.code}</p>
+                    <p className={styles.projectNumber}>{String(index + 1).padStart(2, "0")}</p>
                     <h2>{project.title}</h2>
                   </div>
-                  <span className={styles.projectArrow}>↗</span>
                 </div>
 
                 <div className={styles.projectMeta}>
-                  <p>
-                    {project.company}, &apos;{project.year.slice(-2)}
-                  </p>
+                  <p>{project.context}</p>
                   <p>{project.summary}</p>
                 </div>
 
-                <ProjectVisual type={project.visual} />
+                <ProjectVisual type={project.demo} />
 
                 <div className={styles.projectTags}>
                   {project.tags.map((tag) => (

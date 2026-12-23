@@ -1,5 +1,13 @@
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { NextResponse } from "next/server";
+import {
+  education,
+  experiences,
+  learningPath,
+  profile,
+  projects,
+  skillGroups,
+} from "../../data/portfolio";
 
 export const runtime = "nodejs";
 
@@ -20,21 +28,34 @@ const RATE_LIMIT = 12;
 
 const rateStore = new Map<string, RateRecord>();
 
+const PORTFOLIO_FACTS = [
+  `Name: ${profile.name}, nickname ${profile.nickname}.`,
+  `Current job: ${profile.role} at ${profile.company}.`,
+  `Location: ${profile.location}. Public email: ${profile.email}.`,
+  "Work and internship experience:",
+  ...experiences.map(
+    (item) =>
+      `- ${item.role}, ${item.company} (${item.period}): ${item.tasks.join(" ")}`,
+  ),
+  "Education:",
+  ...education.map(
+    (item) =>
+      `- ${item.school}, ${item.program} (${item.period})${
+        item.score ? `, IPK ${item.score}/4,00` : ""
+      }`,
+  ),
+  "Skills:",
+  ...skillGroups.map((group) => `- ${group.name}: ${group.skills.join(", ")}`),
+  `Learning path: ${learningPath.join(", ")}.`,
+  "Portfolio projects:",
+  ...projects.map((item) => `- ${item.title}: ${item.summary}`),
+].join("\n");
+
 const SYSTEM_PROMPT = `
-You are "Dyhel AI", the portfolio assistant for Dyhel.
+You are "Dyhel AI", the portfolio assistant for ${profile.name} (${profile.nickname}).
 
 Known portfolio information:
-- Dyhel is a Fresh Graduate from Politeknik Negeri Samarinda.
-- Dyhel currently works as NOC Support and is in a professional learning phase.
-- Main interests: Network Engineering, ISP infrastructure, MikroTik,
-  routing, switching, monitoring, GPON, FTTH, fiber optic, and OLT ZTE C320.
-- Tools and environment: MikroTik CHR, VirtualBox, Winbox, RConfig,
-  MixRadius, and OLT ZTE C320.
-- Portfolio projects:
-  1. MikroTik CHR Network Lab.
-  2. FTTH Network Documentation.
-  3. Network Device Monitoring.
-- Dyhel's goal is to develop into a Network Engineer / NOC ISP professional.
+${PORTFOLIO_FACTS}
 
 Response rules:
 - Reply in the same language used by the visitor.
@@ -65,7 +86,9 @@ function parseMessages(value: unknown): IncomingMessage[] {
       role: item.role,
       content:
         typeof item.content === "string"
-          ? item.content.trim()
+          ? item.role === "assistant"
+            ? item.content.trim().slice(0, MAX_MESSAGE_LENGTH)
+            : item.content.trim()
           : "",
     }))
     .filter(

@@ -19,6 +19,11 @@ export default function ScrollProgress() {
         "transform",
         `scaleX(${progress})`,
       );
+      // Dipakai tombol chat untuk mengecil supaya tidak menutupi isi.
+      document.documentElement.toggleAttribute(
+        "data-scrolled",
+        scrollTop > 160,
+      );
     };
 
     const schedule = () => {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { profile } from "../data/portfolio";
 import styles from "./portfolio-shell.module.css";
 
 type PortfolioFooterProps = {
@@ -39,9 +40,9 @@ export default function PortfolioFooter({
 
         <div>
           <p>CONTACT</p>
-          <a href="mailto:heldy@salam.net.id">Email</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
           <a
-            href="https://github.com/dyhel7"
+            href={profile.github}
             target="_blank"
             rel="noreferrer"
           >
@@ -51,7 +52,7 @@ export default function PortfolioFooter({
       </div>
 
       <div className={styles.footerBottom}>
-        <p>© 2026 Dyhel — dyhel.my.id</p>
+        <p>© 2026 {profile.name}</p>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

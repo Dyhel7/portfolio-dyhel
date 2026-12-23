@@ -24,6 +24,7 @@ GEMINI_MODEL=gemini-3.6-flash # opsional
 
 | Lokasi | Isi |
 | --- | --- |
+| `app/data/portfolio.ts` | Semua isi dari CV: pengalaman, pendidikan, skill, project |
 | `app/page.tsx` | Halaman Work |
 | `app/info/page.tsx` | Halaman Info |
 | `app/components/` | Header, footer, intro, chatbot, dan animasi masuk |
