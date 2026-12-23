@@ -13,15 +13,17 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /*
- * Model pertama dipilih karena paling cepat menjawab. Kalau gagal atau
- * belum mengirim teks sampai batas waktunya, model berikutnya dicoba.
+ * Diurutkan dari yang paling cepat. Kalau sebuah model gagal atau belum
+ * mengirim teks sampai batas waktunya, model berikutnya dicoba.
+ * GEMINI_MODEL dipakai sebagai cadangan terakhir.
  */
 const MODELS = [
+  { name: "gemini-3.5-flash-lite", firstTextMs: 6_000 },
+  { name: "gemini-helium", firstTextMs: 8_000 },
   {
-    name: process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
-    firstTextMs: 6_000,
+    name: process.env.GEMINI_MODEL ?? "gemini-3.6-flash",
+    firstTextMs: 40_000,
   },
-  { name: "gemini-3.6-flash", firstTextMs: 40_000 },
 ];
 
 type IncomingMessage = {
@@ -187,14 +189,17 @@ async function startAnswer(
   }
 }
 
-function errorResponse(error: unknown) {
-  const status =
-    typeof error === "object" &&
+function getStatus(error: unknown): number | undefined {
+  return typeof error === "object" &&
     error !== null &&
     "status" in error &&
     typeof error.status === "number"
-      ? error.status
-      : 500;
+    ? error.status
+    : undefined;
+}
+
+function errorResponse(error: unknown) {
+  const status = getStatus(error) ?? 500;
 
   const message =
     error instanceof Error ? error.message.toLowerCase() : "";
@@ -252,6 +257,7 @@ export async function POST(request: Request) {
   }
 
   const ai = new GoogleGenAI({ apiKey });
+  const failed: string[] = [];
   let lastError: unknown;
 
   for (const model of MODELS) {
@@ -283,11 +289,13 @@ export async function POST(request: Request) {
           "Content-Type": "text/plain; charset=utf-8",
           "Cache-Control": "no-store",
           "X-Chat-Model": model.name,
+          "X-Chat-Failed": failed.join(", ") || "none",
         },
       });
     } catch (error) {
       if (request.signal.aborted) break;
       console.error(`Dyhel Gemini route error (${model.name}):`, error);
+      failed.push(`${model.name} ${getStatus(error) ?? "timeout"}`);
       lastError = error;
     }
   }
