@@ -1,0 +1,207 @@
+.page {
+  display: grid;
+  min-height: 100svh;
+  padding: 104px 4vw 32px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-content: center;
+  align-items: center;
+  padding: clamp(24px, 5vw, 72px);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(var(--soft-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--soft-line) 1px, transparent 1px),
+    radial-gradient(
+      circle at 24% 42%,
+      rgba(255, 255, 255, 0.11),
+      transparent 52%
+    );
+  background-size:
+    56px 56px,
+    56px 56px,
+    auto;
+}
+
+.code {
+  margin: 0;
+  font-size: clamp(8rem, 23vw, 21rem);
+  font-weight: 560;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+}
+
+.copy h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  font-weight: 520;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.copy .log {
+  display: grid;
+  gap: 6px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.log span:first-child {
+  color: var(--ink);
+}
+
+/* Jalur kabel: paket data berangkat dari CORE lalu hilang sebelum sampai. */
+.route {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+
+.route li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.route li:first-child {
+  flex: none;
+}
+
+.route li + li::before {
+  flex: 1;
+  height: 2px;
+  content: "";
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.route li:last-child::before {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0 5px,
+    transparent 5px 14px
+  );
+}
+
+.route span {
+  position: relative;
+  z-index: 1;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: var(--panel);
+}
+
+.route li:last-child span {
+  border-style: dashed;
+  color: var(--muted);
+  animation: blink 1.4s steps(1, end) infinite;
+}
+
+/* Selebar jalurnya, jadi persentase translate mengikuti panjang kabel. */
+.route::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0;
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / 9px 9px no-repeat;
+  animation: packet 2.8s linear infinite;
+}
+
+.links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid var(--line);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.links a:hover {
+  color: var(--background);
+  background: var(--ink);
+}
+
+.links a:first-child {
+  color: var(--background);
+  background: var(--ink);
+  clip-path: var(--chamfer);
+}
+
+.links a:first-child:hover {
+  background: #cfcfcf;
+}
+
+@keyframes packet {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(78%);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateX(84%);
+  }
+}
+
+@keyframes blink {
+  60% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 80px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 20px;
+  }
+
+  .code {
+    font-size: 44vw;
+  }
+
+  .route span {
+    padding: 9px 8px;
+  }
+
+  .links a {
+    flex: 1;
+    justify-content: center;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+}

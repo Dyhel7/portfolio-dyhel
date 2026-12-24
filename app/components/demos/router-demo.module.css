@@ -130,7 +130,7 @@
 }
 
 .prompt button {
-  height: 40px;
+  height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -197,5 +197,11 @@
   /* 16px mencegah iOS memperbesar layar saat mengetik. */
   .prompt input {
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+  .commands button {
+    min-height: 44px;
   }
 }

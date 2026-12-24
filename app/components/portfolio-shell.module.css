@@ -260,3 +260,59 @@
     margin-top: 48px;
   }
 }
+
+/*
+ * Area tekan minimal 44px di layar sentuh. Yang membesar hanya area
+ * tekannya, posisi tulisan di header tetap sama.
+ */
+@media (max-width: 720px), (pointer: coarse) {
+  .brand,
+  .headerLinks a,
+  .footerMeta a,
+  .footerBottom a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .headerLinks {
+    gap: 0;
+    margin-right: -10px;
+  }
+
+  .headerLinks a {
+    padding: 0 10px;
+  }
+
+  .footerMeta > div {
+    gap: 0;
+  }
+
+  .footerMeta p {
+    margin-bottom: 6px;
+  }
+
+  .footerMeta a {
+    padding-right: 24px;
+  }
+
+  .footerBottom {
+    align-items: center;
+    padding-top: 12px;
+  }
+}
+
+/* Tablet dan HP posisi rebah: nav tetap di atas, tapi lebih tinggi. */
+@media (min-width: 721px) and (pointer: coarse) {
+  .nav {
+    top: 8px;
+  }
+
+  .nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+}
