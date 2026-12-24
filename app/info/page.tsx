@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import CyberText from "../components/CyberText";
 import PortfolioFooter from "../components/PortfolioFooter";
 import Reveal from "../components/Reveal";
+import { pageMetadata } from "../data/metadata";
 import { education, experiences, learningPath, profile } from "../data/portfolio";
 import ExperienceList from "./components/ExperienceList";
 import GlitchPhoto from "./components/GlitchPhoto";
@@ -10,10 +10,11 @@ import ToolPlayground from "./components/ToolPlayground";
 import styles from "./info.module.css";
 import portrait from "./portrait.webp";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: `Info — ${profile.name}`,
   description: `Pengalaman, pendidikan, dan skill ${profile.name}, ${profile.role} di ${profile.company}.`,
-};
+  path: "/info",
+});
 
 export default function InfoPage() {
   return (

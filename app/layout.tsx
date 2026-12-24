@@ -18,21 +18,11 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
-const title = `${profile.name} (${profile.nickname}) — ${profile.role}`;
-const description = `Portofolio ${profile.name}, ${profile.role} di ${profile.company}. Monitoring jaringan, FTTH, GPON, MikroTik, serta desain dan multimedia.`;
-
+/* Judul dan preview tiap halaman diatur di halamannya lewat pageMetadata. */
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title,
-  description,
+  title: `${profile.name} (${profile.nickname})`,
   authors: [{ name: profile.name, url: profile.siteUrl }],
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    locale: "id_ID",
-    siteName: `Portofolio ${profile.nickname}`,
-  },
 };
 
 export default function RootLayout({

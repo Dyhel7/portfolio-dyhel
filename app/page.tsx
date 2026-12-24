@@ -9,8 +9,27 @@ import PortfolioFooter from "./components/PortfolioFooter";
 import Reveal from "./components/Reveal";
 import SignalField from "./components/SignalField";
 import Ticker from "./components/Ticker";
+import { pageMetadata } from "./data/metadata";
 import { profile, projects, skillGroups } from "./data/portfolio";
 import styles from "./page.module.css";
+
+export const metadata = pageMetadata({
+  title: `${profile.name} (${profile.nickname}) — ${profile.role}`,
+  description: `Portofolio ${profile.name}, ${profile.role} di ${profile.company}. Monitoring jaringan, FTTH, GPON, MikroTik, serta desain dan multimedia.`,
+  path: "/",
+});
+
+/* Data terstruktur supaya Google mengenali ini halaman seseorang. */
+const personJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.nickname,
+  jobTitle: profile.role,
+  worksFor: { "@type": "Organization", name: profile.company },
+  url: profile.siteUrl,
+  sameAs: [profile.github],
+}).replace(/</g, "\\u003c");
 
 const demos = {
   router: RouterDemo,
@@ -21,6 +40,11 @@ const demos = {
 export default function WorkPage() {
   return (
     <main className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: personJson }}
+      />
+
       <section id="top" className={styles.heroSection}>
         <article className={`${styles.browserFrame} hud`}>
           <div className={styles.browserTop}>
