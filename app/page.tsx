@@ -1,7 +1,9 @@
 import CyberText from "./components/CyberText";
 import FiberDemo from "./components/demos/FiberDemo";
 import MonitorDemo from "./components/demos/MonitorDemo";
+import RentalDemo from "./components/demos/RentalDemo";
 import RouterDemo from "./components/demos/RouterDemo";
+import SimulatorDemo from "./components/demos/SimulatorDemo";
 import HudClock from "./components/HudClock";
 import NocBot from "./components/NocBot";
 import PointerGlow from "./components/PointerGlow";
@@ -32,9 +34,11 @@ const personJson = JSON.stringify({
 }).replace(/</g, "\\u003c");
 
 const demos = {
+  simulator: SimulatorDemo,
   router: RouterDemo,
   fiber: FiberDemo,
   monitor: MonitorDemo,
+  rental: RentalDemo,
 };
 
 export default function WorkPage() {

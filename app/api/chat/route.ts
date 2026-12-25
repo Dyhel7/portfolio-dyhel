@@ -70,7 +70,12 @@ const PORTFOLIO_FACTS = [
   ...skillGroups.map((group) => `- ${group.name}: ${group.skills.join(", ")}`),
   `Learning path: ${learningPath.join(", ")}.`,
   "Portfolio projects:",
-  ...projects.map((item) => `- ${item.title}: ${item.summary}`),
+  ...projects.map(
+    (item) =>
+      `- ${item.title}: ${item.summary} Keywords: ${item.tags.join(", ")}.${
+        item.link ? ` Public link: ${item.link}` : ""
+      }`,
+  ),
 ].join("\n");
 
 const SYSTEM_PROMPT = `

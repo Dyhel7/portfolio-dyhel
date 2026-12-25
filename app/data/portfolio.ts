@@ -149,7 +149,28 @@ export const learningPath = [
   "BGP",
 ];
 
-export const projects = [
+/* Alamat simulator yang juga dimuat di dalam halaman Work. */
+export const simulatorUrl = "https://netsim.dyhel.my.id";
+
+export type Project = {
+  title: string;
+  context: string;
+  summary: string;
+  tags: string[];
+  demo: "simulator" | "router" | "fiber" | "monitor" | "rental";
+  link?: string;
+};
+
+export const projects: Project[] = [
+  {
+    title: "Network Simulator",
+    context: "Aplikasi web, 2026",
+    summary:
+      "Simulator jaringan di browser untuk mencoba konfigurasi MikroTik RouterOS dan OLT ZTE C320 sebelum dipasang di perangkat asli. Perangkat ditata di meja 3D, kabelnya dicolok, lalu diatur lewat CLI atau jendela seperti WinBox.",
+    tags: ["JavaScript", "Three.js", "MikroTik", "OLT ZTE C320"],
+    demo: "simulator",
+    link: simulatorUrl,
+  },
   {
     title: "MikroTik CHR Network Lab",
     context: "Lab pribadi, 2026",
@@ -174,4 +195,12 @@ export const projects = [
     tags: ["RConfig", "Grafana", "NOC"],
     demo: "monitor",
   },
-] as const;
+  {
+    title: "Satzu: Manajemen Sewa Kamera",
+    context: "Aplikasi web (demo), 2026",
+    summary:
+      "Aplikasi rental kamera dengan panel toko, kalender ketersediaan tiap unit, dan link booking untuk penyewa. Jadwal yang bentrok ditolak langsung oleh database, dan booking tanpa DP batal otomatis setelah 2 jam.",
+    tags: ["Laravel", "Filament", "Livewire", "SQLite"],
+    demo: "rental",
+  },
+];

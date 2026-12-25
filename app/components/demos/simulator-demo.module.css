@@ -1,0 +1,125 @@
+.stage {
+  position: relative;
+  height: 680px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+/* Mode gelap dan hitam-putih supaya menyatu dengan tema portofolio. */
+.lab {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: dark;
+  filter: grayscale(1);
+}
+
+.poster {
+  object-fit: cover;
+  object-position: left top;
+  transition: scale 900ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .stage:hover .poster {
+    scale: 1.02;
+  }
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(
+    circle,
+    rgba(5, 5, 5, 0.72),
+    rgba(5, 5, 5, 0.18) 70%
+  );
+}
+
+.cover a,
+.cover button,
+.controls a,
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: rgba(5, 5, 5, 0.86);
+  font: inherit;
+  font-weight: 540;
+  transition:
+    color 240ms ease,
+    background-color 240ms ease;
+}
+
+.cover .launch {
+  color: var(--background);
+  background: var(--ink);
+  clip-path: var(--chamfer);
+}
+
+.cover a:hover,
+.controls a:hover,
+.controls button:hover {
+  color: var(--background);
+  background: var(--ink);
+}
+
+.cover .launch:hover {
+  color: var(--ink);
+  background: var(--background);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.controls a,
+.controls button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-color: var(--line);
+  font-size: 0.9rem;
+}
+
+/* Di layar sempit, poster diperbesar ke meja 3D di sisi kirinya. */
+@media (max-width: 860px) {
+  .stage:has(.poster) {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .poster {
+    scale: 1.15;
+    transform-origin: left top;
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .cover .launch {
+    display: none;
+  }
+
+  .cover a {
+    color: var(--background);
+    background: var(--ink);
+    clip-path: var(--chamfer);
+  }
+}

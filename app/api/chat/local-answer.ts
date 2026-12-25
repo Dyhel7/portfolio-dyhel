@@ -4,17 +4,28 @@ import {
   profile,
   projects,
   skillGroups,
+  type Project,
 } from "../../data/portfolio";
 
 const [job] = experiences;
 
-function describeProject(demo: (typeof projects)[number]["demo"]) {
+function describeProject(demo: Project["demo"]) {
   const project = projects.find((item) => item.demo === demo);
-  return project ? `${project.title}. ${project.summary}` : "";
+  if (!project) return "";
+  const link = project.link ? `\n\nCoba langsung di ${project.link}` : "";
+  return `${project.title}. ${project.summary}${link}`;
 }
 
 /* Topik diperiksa berurutan, jadi yang paling spesifik ditaruh di atas. */
 const topics: { match: RegExp; answer: () => string }[] = [
+  {
+    match: /simulator|netsim/i,
+    answer: () => describeProject("simulator"),
+  },
+  {
+    match: /satzu|\bsewa|rental/i,
+    answer: () => describeProject("rental"),
+  },
   {
     match: /skill|keahlian|kemampuan|menguasai|tools?\b/i,
     answer: () =>
