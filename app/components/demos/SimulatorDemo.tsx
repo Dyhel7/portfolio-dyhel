@@ -11,6 +11,7 @@ import poster from "./simulator-poster.webp";
  * Simulator yang asli, dimuat di dalam halaman hanya setelah dinyalakan
  * supaya portofolio tetap ringan. Di HP dibuka di tab sendiri, karena
  * jendelanya terlalu sempit dan geserannya berebut dengan halaman.
+ * Akhiran #lab melewati halaman awal simulator dan langsung membuka lab.
  */
 export default function SimulatorDemo() {
   const [running, setRunning] = useState(false);
@@ -21,7 +22,7 @@ export default function SimulatorDemo() {
       badge={running ? "Running" : "Live app"}
       hint={
         running
-          ? "Click a device to open its terminal. For fault drills, open the Latihan tab."
+          ? "Click a device to open its terminal. For broken networks to fix, open Exercises."
           : "This is the real simulator. Break anything you want."
       }
     >
@@ -29,7 +30,7 @@ export default function SimulatorDemo() {
         {running ? (
           <iframe
             className={styles.lab}
-            src={simulatorUrl}
+            src={`${simulatorUrl}/#lab`}
             title="Network Simulator"
             allow="fullscreen; clipboard-write"
           />
@@ -38,7 +39,7 @@ export default function SimulatorDemo() {
             <Image
               className={styles.poster}
               src={poster}
-              alt="Simulator lab: router, OLT, ODP, ONU, and customer PC on a 3D desk, with a list of drills beside it"
+              alt="Simulator lab: router, OLT, ODP, ONU, and customer PC on a 3D desk, with a list of exercises below it"
               fill
               sizes="(max-width: 1240px) 92vw, 1160px"
             />
