@@ -63,7 +63,7 @@ const PORTFOLIO_FACTS = [
   ...education.map(
     (item) =>
       `- ${item.school}, ${item.program} (${item.period})${
-        item.score ? `, IPK ${item.score}/4,00` : ""
+        item.score ? `, GPA ${item.score}/4.00` : ""
       }`,
   ),
   "Skills:",
@@ -288,7 +288,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Terlalu banyak pesan dalam satu menit. Tunggu sebentar lalu coba lagi.",
+          "Too many messages. Wait a minute, then try again.",
       },
       { status: 429 },
     );
@@ -302,7 +302,7 @@ export async function POST(request: Request) {
 
   if (!question) {
     return NextResponse.json(
-      { error: "Pesan tidak valid atau masih kosong." },
+      { error: "The message is empty or invalid." },
       { status: 400 },
     );
   }
@@ -329,8 +329,8 @@ export async function POST(request: Request) {
   if (!answer) {
     return textResponse(
       localAnswer
-        ? `Gemini sedang sibuk, jadi ini jawaban langsung dari data portofolio.\n\n${localAnswer}`
-        : "Gemini sedang sibuk, coba kirim lagi sebentar lagi ya. Sementara itu, saya tetap bisa menjawab soal pengalaman kerja, skill, pendidikan, project, dan kontak Dyhel.",
+        ? `Gemini is busy, so here's the answer straight from the portfolio.\n\n${localAnswer}`
+        : "Gemini is busy. Try again in a moment, or ask about Dyhel's work, skills, education, projects, or contact.",
       "portfolio-data",
       failed,
     );

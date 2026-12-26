@@ -11,22 +11,22 @@ const nodes = [
   {
     id: "core",
     label: "CORE",
-    text: "Router inti yang menghubungkan jaringan ISP ke internet. Gangguan di sini berdampak ke semua pelanggan.",
+    text: "The main router, linking the ISP to the internet. If it fails, every customer feels it.",
   },
   {
     id: "olt",
     label: "OLT",
-    text: "Perangkat di sisi ISP yang mengirim sinyal optik dan mencatat status setiap ONU, contohnya ZTE C320.",
+    text: "Sends the optical signal and tracks every ONU. Example: ZTE C320.",
   },
   {
     id: "odc",
     label: "ODC",
-    text: "Kabinet distribusi. Kabel utama dari OLT dibagi ke beberapa jalur menuju ODP.",
+    text: "The street cabinet. It splits the main cable into lines for each ODP.",
   },
   {
     id: "odp",
     label: "ODP",
-    text: "Kotak di dekat rumah pelanggan. Splitter di dalamnya membagi sinyal ke beberapa rumah.",
+    text: "The box near the homes. Its splitter shares one signal between them.",
   },
 ];
 
@@ -42,37 +42,37 @@ const scenarios: {
 }[] = [
   {
     name: "Normal",
-    title: "Semua ONU online",
-    cause: "Sinyal optik mengalir dari core sampai rumah pelanggan.",
-    action: "Pantau status dan redaman secara berkala.",
+    title: "All ONUs online",
+    cause: "Light flows from the core to every home.",
+    action: "Keep watching status and signal.",
     status: () => "Online",
   },
   {
-    name: "Kabel distribusi putus",
-    title: "4 ONU LOS bersamaan",
+    name: "Distribution cut",
+    title: "4 ONUs LOS at once",
     cause:
-      "Semua rumah di satu ODP hilang sinyal sekaligus, jadi masalahnya kemungkinan ada sebelum ODP.",
+      "Every home on one ODP went dark together. The fault is likely before the ODP.",
     action:
-      "Buat satu tiket gangguan massal, lalu kirim teknisi mengecek kabel ODC ke ODP.",
+      "Open one mass outage ticket. Send a technician to the ODC–ODP cable.",
     cut: "distribution",
     status: () => "LOS",
   },
   {
-    name: "Drop cable Rumah 2 putus",
+    name: "Home 2 cable cut",
     title: "1 ONU LOS",
     cause:
-      "Rumah lain di ODP yang sama tetap online, jadi masalahnya ada di kabel atau konektor Rumah 2.",
-    action: "Cek riwayat redaman, lalu eskalasi ke teknisi lapangan.",
+      "The neighbors are still online, so it's Home 2's cable or connector.",
+    action: "Check the signal history, then escalate to a field technician.",
     cut: 2,
     status: (home) => (home === 2 ? "LOS" : "Online"),
   },
   {
-    name: "Listrik Rumah 3 mati",
+    name: "Home 3 power out",
     title: "1 ONU Dying Gasp",
     cause:
-      "ONU sempat mengirim sinyal terakhir sebelum mati. Itu tanda dayanya hilang, bukan kabelnya putus.",
+      "The ONU sent one last signal before it died. It lost power. The cable is fine.",
     action:
-      "Hubungi pelanggan untuk memastikan listrik dan adaptor sebelum mengirim teknisi.",
+      "Call the customer. Check the power and adapter before sending anyone.",
     status: (home) => (home === 3 ? "Dying Gasp" : "Online"),
   },
 ];
@@ -87,10 +87,10 @@ export default function FiberDemo() {
 
   return (
     <DemoFrame
-      title="Topologi FTTH"
-      hint="Pilih gangguan untuk melihat gejalanya, atau klik perangkat untuk tahu fungsinya."
+      title="FTTH Topology"
+      hint="Pick a fault to see what breaks. Click a device to see what it does."
     >
-      <div className={styles.scenarios} role="group" aria-label="Pilih gangguan">
+      <div className={styles.scenarios} role="group" aria-label="Pick a fault">
         {scenarios.map((item, index) => (
           <button
             key={item.name}
@@ -146,7 +146,7 @@ export default function FiberDemo() {
                   aria-hidden="true"
                 />
                 <div>
-                  <b>Rumah {home}</b>
+                  <b>Home {home}</b>
                   <span>{status}</span>
                 </div>
               </li>
@@ -174,11 +174,11 @@ export default function FiberDemo() {
             </h3>
             <dl>
               <div>
-                <dt>Artinya</dt>
+                <dt>Meaning</dt>
                 <dd>{scenario.cause}</dd>
               </div>
               <div>
-                <dt>Tindakan NOC</dt>
+                <dt>NOC action</dt>
                 <dd>{scenario.action}</dd>
               </div>
             </dl>

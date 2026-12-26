@@ -10,13 +10,13 @@ export default function SkillExplorer() {
 
   return (
     <div>
-      <div className={styles.filters} role="group" aria-label="Filter skill">
+      <div className={styles.filters} role="group" aria-label="Filter skills">
         <button
           type="button"
           aria-pressed={active === null}
           onClick={() => setActive(null)}
         >
-          Semua <span>{total}</span>
+          All <span>{total}</span>
         </button>
 
         {skillGroups.map((group, index) => (
@@ -33,7 +33,7 @@ export default function SkillExplorer() {
 
       <p className={styles.note} aria-live="polite">
         {active === null
-          ? "Pilih kategori untuk melihat dari mana skill itu berasal."
+          ? "Pick a category to see where it comes from."
           : skillGroups[active].note}
       </p>
 

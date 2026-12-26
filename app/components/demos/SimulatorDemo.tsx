@@ -18,11 +18,11 @@ export default function SimulatorDemo() {
   return (
     <DemoFrame
       title="netsim.dyhel.my.id"
-      badge={running ? "Menyala" : "Aplikasi asli"}
+      badge={running ? "Running" : "Live app"}
       hint={
         running
-          ? "Klik perangkat untuk membuka terminalnya, atau pilih latihan gangguan di tab Latihan."
-          : "Ini simulator yang asli. Semua dihitung di browser, jadi bebas dicoba tanpa merusak apa pun."
+          ? "Click a device to open its terminal. For fault drills, open the Latihan tab."
+          : "This is the real simulator. Break anything you want."
       }
     >
       <div className={styles.stage}>
@@ -38,7 +38,7 @@ export default function SimulatorDemo() {
             <Image
               className={styles.poster}
               src={poster}
-              alt="Lab simulator: router, OLT, ODP, ONU, dan PC pelanggan di meja 3D, dengan daftar latihan di sampingnya"
+              alt="Simulator lab: router, OLT, ODP, ONU, and customer PC on a 3D desk, with a list of drills beside it"
               fill
               sizes="(max-width: 1240px) 92vw, 1160px"
             />
@@ -48,10 +48,10 @@ export default function SimulatorDemo() {
                 className={styles.launch}
                 onClick={() => setRunning(true)}
               >
-                Nyalakan di sini
+                Run it here
               </button>
               <a href={simulatorUrl} target="_blank" rel="noopener">
-                Buka di tab baru ↗
+                Open in new tab ↗
               </a>
             </div>
           </>
@@ -61,10 +61,10 @@ export default function SimulatorDemo() {
       {running && (
         <div className={styles.controls}>
           <button type="button" onClick={() => setRunning(false)}>
-            Matikan
+            Turn off
           </button>
           <a href={simulatorUrl} target="_blank" rel="noopener">
-            Buka di tab baru ↗
+            Open in new tab ↗
           </a>
         </div>
       )}

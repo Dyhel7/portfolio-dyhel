@@ -103,17 +103,17 @@
     0 0 0 4px var(--ink);
 }
 
-.calendar [data-status="Menunggu DP"] {
+.calendar [data-status="Awaiting deposit"] {
   border: 1px dashed rgba(255, 255, 255, 0.7);
   background-color: transparent;
 }
 
-.calendar [data-status="Terkonfirmasi"] {
+.calendar [data-status="Confirmed"] {
   border: 1px solid rgba(255, 255, 255, 0.45);
   background-color: #3a3a3a;
 }
 
-.calendar [data-status="Sedang disewa"] {
+.calendar [data-status="Rented out"] {
   border: 1px solid var(--ink);
   color: var(--background);
   background-color: var(--ink);

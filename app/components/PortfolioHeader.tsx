@@ -21,7 +21,7 @@ export default function PortfolioHeader() {
       <ScrollProgress />
 
       <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Dyhel, ke halaman Work">
+        <Link className={styles.brand} href="/" aria-label="Dyhel, go to Work">
           <CyberText text="DYHEL." trigger="hover" />
         </Link>
 
@@ -42,7 +42,7 @@ export default function PortfolioHeader() {
       <nav
         className={styles.nav}
         data-active={active}
-        aria-label="Navigasi utama"
+        aria-label="Main navigation"
       >
         {pages.map((page, index) => (
           <Link

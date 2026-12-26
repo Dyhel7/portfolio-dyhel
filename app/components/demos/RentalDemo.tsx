@@ -5,7 +5,7 @@ import CyberText from "../CyberText";
 import DemoFrame from "./DemoFrame";
 import styles from "./rental-demo.module.css";
 
-type Status = "Menunggu DP" | "Terkonfirmasi" | "Sedang disewa";
+type Status = "Awaiting deposit" | "Confirmed" | "Rented out";
 
 type Booking = {
   id: number;
@@ -23,7 +23,7 @@ type View =
   | { kind: "notice"; title: string; text: string; alarm?: boolean };
 
 /* Enam hari, supaya tiap kotak tetap cukup lebar untuk jari di HP. */
-const days = ["Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+const days = ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 const units = [
   { code: "A7III-01", name: "Sony A7 III", rate: 250_000 },
@@ -34,15 +34,15 @@ const units = [
 
 /* Data karangan, sama seperti data contoh di aplikasinya. */
 const sampleBookings: Booking[] = [
-  { id: 1, unit: "A7III-01", name: "Andi", from: 0, to: 1, status: "Sedang disewa" },
-  { id: 2, unit: "A7III-02", name: "Citra", from: 3, to: 5, status: "Menunggu DP" },
-  { id: 3, unit: "R6-01", name: "Bunga", from: 2, to: 3, status: "Terkonfirmasi" },
-  { id: 4, unit: "2470-01", name: "Dimas", from: 4, to: 5, status: "Terkonfirmasi" },
+  { id: 1, unit: "A7III-01", name: "Andi", from: 0, to: 1, status: "Rented out" },
+  { id: 2, unit: "A7III-02", name: "Citra", from: 3, to: 5, status: "Awaiting deposit" },
+  { id: 3, unit: "R6-01", name: "Bunga", from: 2, to: 3, status: "Confirmed" },
+  { id: 4, unit: "2470-01", name: "Dimas", from: 4, to: 5, status: "Confirmed" },
 ];
 
-const statuses: Status[] = ["Menunggu DP", "Terkonfirmasi", "Sedang disewa"];
+const statuses: Status[] = ["Awaiting deposit", "Confirmed", "Rented out"];
 
-const rupiah = (value: number) => `Rp${value.toLocaleString("id-ID")}`;
+const rupiah = (value: number) => `Rp${value.toLocaleString("en-US")}`;
 
 const rangeText = (from: number, to: number) =>
   from === to ? days[from] : `${days[from]}–${days[to]}`;
@@ -77,8 +77,8 @@ export default function RentalDemo() {
         ? {
             kind: "notice",
             alarm: true,
-            title: "Booking ditolak",
-            text: `${unit} sudah dibooking ${clash.name} untuk ${rangeText(clash.from, clash.to)}. Pilih unit atau tanggal lain.`,
+            title: "Booking rejected",
+            text: `${clash.name} has ${unit} for ${rangeText(clash.from, clash.to)}. Try another unit or date.`,
           }
         : { kind: "draft", unit, from, to },
     );
@@ -109,7 +109,7 @@ export default function RentalDemo() {
     const { unit, from, to } = draft;
     setBookings((current) => [
       ...current,
-      { id: nextId, unit, from, to, name: "Kamu", status: "Menunggu DP" },
+      { id: nextId, unit, from, to, name: "You", status: "Awaiting deposit" },
     ]);
     setView({ kind: "booking", id: nextId });
     setNextId(nextId + 1);
@@ -141,9 +141,10 @@ export default function RentalDemo() {
           <h3>{draft.unit}</h3>
           <dl>
             <div>
-              <dt>Jadwal</dt>
+              <dt>Dates</dt>
               <dd>
-                {rangeText(draft.from, draft.to)}, {length} hari
+                {rangeText(draft.from, draft.to)}, {length}{" "}
+                {length === 1 ? "day" : "days"}
               </dd>
             </div>
             <div>
@@ -151,16 +152,16 @@ export default function RentalDemo() {
               <dd>{rupiah(total)}</dd>
             </div>
             <div>
-              <dt>Saran DP</dt>
+              <dt>Deposit</dt>
               <dd>{rupiah(deposit)}</dd>
             </div>
           </dl>
           {length === 1 && (
-            <p>Klik hari lain di baris yang sama untuk menyewa lebih lama.</p>
+            <p>Need it longer? Click another day in the same row.</p>
           )}
           <div className={styles.actions}>
             <button type="button" className={styles.primary} onClick={create}>
-              Buat booking
+              Book it
             </button>
           </div>
         </>
@@ -184,7 +185,7 @@ export default function RentalDemo() {
           </div>
           <dl>
             <div>
-              <dt>Penyewa</dt>
+              <dt>Renter</dt>
               <dd>{selected.name}</dd>
             </div>
             <div>
@@ -199,51 +200,51 @@ export default function RentalDemo() {
             </div>
           </dl>
           <div className={styles.actions}>
-            {selected.status === "Menunggu DP" && (
+            {selected.status === "Awaiting deposit" && (
               <>
                 <button
                   type="button"
                   className={styles.primary}
-                  onClick={() => setStatus(selected, "Terkonfirmasi")}
+                  onClick={() => setStatus(selected, "Confirmed")}
                 >
-                  Catat DP {rupiah(deposit)}
+                  Log deposit {rupiah(deposit)}
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     release(
                       selected,
-                      "Batal otomatis",
-                      `DP tidak masuk dalam 2 jam, jadi ${selected.unit} bisa dibooking orang lain lagi.`,
+                      "Auto-cancelled",
+                      `No deposit in 2 hours. ${selected.unit} is free again.`,
                     )
                   }
                 >
-                  Lewati 2 jam tanpa DP
+                  Skip 2 hours, no deposit
                 </button>
               </>
             )}
-            {selected.status === "Terkonfirmasi" && (
+            {selected.status === "Confirmed" && (
               <button
                 type="button"
                 className={styles.primary}
-                onClick={() => setStatus(selected, "Sedang disewa")}
+                onClick={() => setStatus(selected, "Rented out")}
               >
-                Barang diambil
+                Picked up
               </button>
             )}
-            {selected.status === "Sedang disewa" && (
+            {selected.status === "Rented out" && (
               <button
                 type="button"
                 className={styles.primary}
                 onClick={() =>
                   release(
                     selected,
-                    "Selesai",
-                    `${selected.unit} sudah kembali dan siap disewa lagi.`,
+                    "Done",
+                    `${selected.unit} is back and ready to rent.`,
                   )
                 }
               >
-                Barang kembali
+                Returned
               </button>
             )}
           </div>
@@ -265,23 +266,17 @@ export default function RentalDemo() {
 
     return (
       <>
-        <h3>Kalender toko</h3>
-        <p>
-          Klik kotak kosong untuk membuat booking, atau klik nama penyewa untuk
-          mengurus sewanya.
-        </p>
-        <p>
-          Coba klik Sel lalu Sab di baris R6-01. Jadwalnya menabrak booking
-          Bunga.
-        </p>
+        <h3>Shop calendar</h3>
+        <p>Click an empty slot to book it. Click a name to manage the rental.</p>
+        <p>Try Tue, then Sat, on R6-01. Bunga got there first.</p>
       </>
     );
   }
 
   return (
     <DemoFrame
-      title="Kalender Satzu"
-      hint="Versi mini dengan aturan booking yang sama. Penyewa, unit, dan harganya hanya contoh."
+      title="Satzu Calendar"
+      hint="A mini version with the same booking rules. All data here is sample data."
     >
       <div className={styles.rental}>
         <div className={styles.calendar}>
@@ -339,7 +334,7 @@ export default function RentalDemo() {
                         type="button"
                         className={styles.slot}
                         style={{ gridColumn: index + 1 }}
-                        aria-label={`${day}, kosong`}
+                        aria-label={`${day}, free`}
                         aria-pressed={
                           draft?.unit === unit.code &&
                           draft.from <= index &&
@@ -362,7 +357,7 @@ export default function RentalDemo() {
               </span>
             ))}
             <button type="button" onClick={reset}>
-              Ulangi
+              Reset
             </button>
           </div>
         </div>

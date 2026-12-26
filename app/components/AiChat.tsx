@@ -18,10 +18,10 @@ const WELCOME: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Halo, saya Dyhel AI berbasis Gemini. Tanyakan tentang project, skill jaringan, MikroTik, FTTH, GPON, atau pengalaman NOC di portofolio ini.",
+    "Hi, I'm Dyhel AI. Ask me about Dyhel's projects, skills, or work.",
 };
 
-const STORAGE_KEY = "dyhel-gemini-chat-v2";
+const STORAGE_KEY = "dyhel-gemini-chat-v3";
 const MAX_LOCAL_MESSAGES = 20;
 
 function makeMessage(
@@ -134,7 +134,7 @@ export default function AiChat() {
         const data = (await response.json().catch(() => null)) as {
           error?: string;
         } | null;
-        throw new Error(data?.error ?? "Chatbot gagal menjawab.");
+        throw new Error(data?.error ?? "The chatbot couldn't answer.");
       }
 
       // Jawaban ditampilkan sambil diterima, tidak menunggu selesai.
@@ -156,16 +156,16 @@ export default function AiChat() {
         );
       }
 
-      if (!answer.content) throw new Error("Gemini tidak mengembalikan jawaban.");
+      if (!answer.content) throw new Error("Gemini sent no answer.");
     } catch (error) {
       setMessages((current) => [
         ...current,
         makeMessage(
           "assistant",
-          `Koneksi bermasalah: ${
+          `That didn't go through. ${
             error instanceof Error
               ? error.message
-              : "Silakan coba lagi."
+              : "Please try again."
           }`,
         ),
       ]);
@@ -200,7 +200,7 @@ export default function AiChat() {
   return (
     <aside
       className={`${styles.chat} ${open ? styles.open : ""}`}
-      aria-label="Dyhel AI chatbot berbasis Gemini"
+      aria-label="Dyhel AI chatbot, powered by Gemini"
       onKeyDown={(event) => {
         if (open && event.key === "Escape") closeChat();
       }}
@@ -209,7 +209,7 @@ export default function AiChat() {
         ref={launcherRef}
         type="button"
         className={styles.launcher}
-        aria-label={open ? "Tutup chat Dyhel AI" : "Buka chat Dyhel AI"}
+        aria-label={open ? "Close Dyhel AI chat" : "Open Dyhel AI chat"}
         aria-expanded={open}
         aria-controls="dyhel-ai-panel"
         onClick={open ? closeChat : openChat}
@@ -246,7 +246,7 @@ export default function AiChat() {
 
             <div>
               <h2>Dyhel AI</h2>
-              <p>GEMINI PORTFOLIO ASSISTANT / ONLINE</p>
+              <p>PORTFOLIO ASSISTANT</p>
             </div>
           </div>
 
@@ -258,7 +258,7 @@ export default function AiChat() {
             <button
               type="button"
               onClick={closeChat}
-              aria-label="Tutup chatbot"
+              aria-label="Close chat"
             >
               ×
             </button>
@@ -296,7 +296,7 @@ export default function AiChat() {
               <span>DYHEL_AI</span>
               <div
                 className={styles.typing}
-                aria-label="Gemini sedang mengetik"
+                aria-label="Gemini is typing"
               >
                 <i />
                 <i />
@@ -326,8 +326,8 @@ export default function AiChat() {
             value={input}
             maxLength={800}
             rows={1}
-            placeholder="Tulis pertanyaan..."
-            aria-label="Pesan untuk Dyhel AI"
+            placeholder="Ask a question..."
+            aria-label="Message to Dyhel AI"
             disabled={loading}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={keyDown}

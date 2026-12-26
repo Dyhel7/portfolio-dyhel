@@ -18,8 +18,8 @@ export default function NotFound() {
         </p>
 
         <div className={styles.copy}>
-          <h1>Sinyalnya putus di sini.</h1>
-          <p>Halaman ini tidak ada, atau alamatnya salah ketik.</p>
+          <h1>Signal lost.</h1>
+          <p>This page doesn&apos;t exist.</p>
 
           <p className={styles.log}>
             <span>
@@ -45,8 +45,8 @@ export default function NotFound() {
         </ol>
 
         <div className={styles.links}>
-          <Link href="/">Ke halaman Work</Link>
-          <Link href="/info">Lihat Info</Link>
+          <Link href="/">Go to Work</Link>
+          <Link href="/info">Go to Info</Link>
         </div>
       </section>
     </main>

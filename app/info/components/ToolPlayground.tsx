@@ -155,7 +155,7 @@ export default function ToolPlayground({ items }: { items: string[] }) {
           </li>
         ))}
       </ul>
-      <p>Pegang lalu lempar</p>
+      <p>Grab one and throw it</p>
     </div>
   );
 }

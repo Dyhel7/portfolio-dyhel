@@ -4,7 +4,7 @@ import styles from "./demo-frame.module.css";
 /* Bingkai jendela yang sama untuk semua simulasi project. */
 export default function DemoFrame({
   title,
-  badge = "Simulasi",
+  badge = "Simulation",
   hint,
   children,
 }: {
@@ -14,7 +14,7 @@ export default function DemoFrame({
   children: ReactNode;
 }) {
   return (
-    <div className={styles.frame} role="group" aria-label={`${badge} ${title}`}>
+    <div className={styles.frame} role="group" aria-label={`${title}, ${badge}`}>
       <div className={styles.bar}>
         <span className={styles.dots} aria-hidden="true">
           <i />

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { INTRO_STORAGE_KEY, READY_EVENT } from "./boot-script";
 import styles from "./intro.module.css";
 
-const INTRO_TEXT = "//Ha_llo!";
+const INTRO_TEXT = "//He_llo!";
 const TYPE_MS = 95;
 const HOLD_MS = 380;
 const EXIT_MS = 700;
@@ -86,7 +86,7 @@ export default function Intro() {
           />
         </div>
 
-        <p className={styles.hint}>Klik atau scroll untuk lewati</p>
+        <p className={styles.hint}>Click or scroll to skip</p>
       </div>
     </div>
   );

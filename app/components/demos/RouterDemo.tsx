@@ -6,7 +6,7 @@ import { routerMenus, routerOutput } from "./router-commands";
 import styles from "./router-demo.module.css";
 
 const PROMPT = "[dyhel@CHR-LAB] >";
-const HELP = `Perintah yang tersedia:
+const HELP = `Available commands:
 ${Object.keys(routerOutput).join("\n")}
 clear`;
 
@@ -45,7 +45,7 @@ export default function RouterDemo() {
       command === "help" || command === "?"
         ? HELP
         : (routerOutput[key] ??
-          `bad command name ${command.split(" ")[0]} (line 1 column 1)\nKetik help untuk melihat daftar perintah.`);
+          `bad command name ${command.split(" ")[0]} (line 1 column 1)\nType help to see all commands.`);
 
     setLog((entries) => [
       ...entries.slice(-11),
@@ -62,10 +62,10 @@ export default function RouterDemo() {
   return (
     <DemoFrame
       title="MikroTik CHR"
-      hint="Pilih menu dan perintah, atau ketik sendiri di terminal. Coba help."
+      hint="Click a command or type your own. Try help."
     >
       <div className={styles.router}>
-        <div className={styles.menu} role="group" aria-label="Menu router">
+        <div className={styles.menu} role="group" aria-label="Router menu">
           {routerMenus.map((item, index) => (
             <button
               key={item.name}
@@ -94,7 +94,7 @@ export default function RouterDemo() {
             ref={screenRef}
             className={styles.screen}
             role="log"
-            aria-label="Keluaran terminal"
+            aria-label="Terminal output"
             tabIndex={0}
           >
             {log.map((entry) => (
@@ -116,7 +116,7 @@ export default function RouterDemo() {
               autoComplete="off"
               autoCapitalize="none"
               spellCheck={false}
-              placeholder="ketik perintah"
+              placeholder="type a command"
               onChange={(event) => setInput(event.target.value)}
             />
             <button type="submit">Enter</button>

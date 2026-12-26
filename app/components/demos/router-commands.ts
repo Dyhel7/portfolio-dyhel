@@ -14,8 +14,8 @@ export const routerMenus = [
 export const routerOutput: Record<string, string> = {
   "/interface print": `Flags: R - RUNNING
  #    NAME      TYPE    MTU
- 0 R  ether1    ether   1500   ;;; ke internet
- 1 R  ether2    ether   1500   ;;; ke LAN
+ 0 R  ether1    ether   1500   ;;; to internet
+ 1 R  ether2    ether   1500   ;;; to LAN
  2 R  bridge1   bridge  1500`,
   "/interface bridge print": `Flags: R - RUNNING
  0 R name="bridge1" mtu=auto protocol-mode=rstp

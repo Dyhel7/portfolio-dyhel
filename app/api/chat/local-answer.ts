@@ -12,7 +12,7 @@ const [job] = experiences;
 function describeProject(demo: Project["demo"]) {
   const project = projects.find((item) => item.demo === demo);
   if (!project) return "";
-  const link = project.link ? `\n\nCoba langsung di ${project.link}` : "";
+  const link = project.link ? `\n\nTry it: ${project.link}` : "";
   return `${project.title}. ${project.summary}${link}`;
 }
 
@@ -23,24 +23,24 @@ const topics: { match: RegExp; answer: () => string }[] = [
     answer: () => describeProject("simulator"),
   },
   {
-    match: /satzu|\bsewa|rental/i,
+    match: /satzu|\bsewa|rental|camera|kamera/i,
     answer: () => describeProject("rental"),
   },
   {
     match: /skill|keahlian|kemampuan|menguasai|tools?\b/i,
     answer: () =>
-      `Skill ${profile.nickname}:\n${skillGroups
+      `${profile.nickname}'s skills:\n${skillGroups
         .map((group) => `• ${group.name}: ${group.skills.join(", ")}`)
         .join("\n")}`,
   },
   {
-    match: /kuliah|sekolah|pendidikan|kampus|lulus|ipk|education|study/i,
+    match: /kuliah|sekolah|pendidikan|kampus|lulus|ipk|education|study|studied|school|degree|gpa/i,
     answer: () =>
       education
         .map(
           (item) =>
             `• ${item.school}, ${item.program} (${item.period})${
-              item.score ? `, IPK ${item.score}` : ""
+              item.score ? `, GPA ${item.score}` : ""
             }`,
         )
         .join("\n"),
@@ -48,7 +48,7 @@ const topics: { match: RegExp; answer: () => string }[] = [
   {
     match: /kontak|hubungi|email|github|contact/i,
     answer: () =>
-      `Hubungi ${profile.name} lewat email ${profile.email} atau GitHub ${profile.github}.`,
+      `Reach ${profile.name} by email at ${profile.email} or on GitHub at ${profile.github}.`,
   },
   {
     match: /ftth|gpon|fiber|\bolt\b|\bodp\b|\bodc\b/i,
@@ -66,8 +66,7 @@ const topics: { match: RegExp; answer: () => string }[] = [
   {
     match: /kerja|tugas|pengalaman|jabatan|magang|\bnoc\b|work|job|experience/i,
     answer: () =>
-      `${profile.name} bekerja sebagai ${job.role} di ${job.company} (${job.period}). ${job.summary}\n\nTugas utamanya:\n${job.tasks
-        .slice(0, 5)
+      `${profile.name} works in ${job.role} at ${job.company} (${job.period}).\n\nThe job:\n${job.tasks
         .map((task) => `• ${task}`)
         .join("\n")}`,
   },

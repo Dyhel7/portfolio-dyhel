@@ -10,20 +10,20 @@ const HEIGHT = 180;
 const STEP = WIDTH / (POINTS - 2);
 
 const devices = [
-  { name: "ROUTER-DIST", metric: "Trafik", unit: "Mbps", base: 640, swing: 90, min: 400, max: 860 },
-  { name: "OLT-01", metric: "Trafik", unit: "Mbps", base: 410, swing: 70, min: 240, max: 580 },
+  { name: "ROUTER-DIST", metric: "Traffic", unit: "Mbps", base: 640, swing: 90, min: 400, max: 860 },
+  { name: "OLT-01", metric: "Traffic", unit: "Mbps", base: 410, swing: 70, min: 240, max: 580 },
   { name: "ONU-128", metric: "RX", unit: "dBm", base: -19.8, swing: 0.7, min: -30, max: -15 },
 ];
 const ONU = 2;
 
 /* Alur penanganan gangguan, sama seperti urutan kerja di NOC. */
 const steps = [
-  { action: "Picu gangguan", log: "" },
-  { action: "Buat tiket", log: "Alarm: ONU-128 LOS" },
-  { action: "Cek status dan redaman", log: "Tiket gangguan dibuat" },
-  { action: "Eskalasi ke teknisi", log: "RX tidak terbaca, dugaan kabel putus" },
-  { action: "Verifikasi layanan", log: "Teknisi memperbaiki kabel di lapangan" },
-  { action: "Ulangi simulasi", log: "ONU-128 online, tiket selesai" },
+  { action: "Trigger a fault", log: "" },
+  { action: "Open a ticket", log: "Alarm: ONU-128 LOS" },
+  { action: "Check the signal", log: "Ticket opened" },
+  { action: "Call a technician", log: "No RX reading, cable likely cut" },
+  { action: "Verify service", log: "Cable repaired on site" },
+  { action: "Run it again", log: "ONU-128 online, ticket closed" },
 ];
 
 const isDown = (step: number) => step >= 1 && step <= 4;
@@ -102,7 +102,7 @@ export default function MonitorDemo() {
     }
 
     setSelected(ONU);
-    const time = new Date().toLocaleTimeString("id-ID", { hour12: false });
+    const time = new Date().toLocaleTimeString("en-GB", { hour12: false });
     setLog((entries) => [...entries, { time, text: steps[next].log }]);
   }
 
@@ -115,16 +115,16 @@ export default function MonitorDemo() {
     .join(" ");
   const latest = series[selected][POINTS - 2];
   const reading = offline(selected)
-    ? "Tidak terbaca"
+    ? "No reading"
     : `${latest.toFixed(device.unit === "dBm" ? 1 : 0).replace("-", "−")} ${device.unit}`;
 
   return (
     <DemoFrame
-      title="Monitoring NOC"
-      hint="Pilih perangkat untuk melihat grafiknya, lalu picu gangguan dan tangani sampai selesai."
+      title="NOC Monitoring"
+      hint="Trigger a fault, then work the ticket until it's closed."
     >
       <div ref={rootRef} className={styles.monitor}>
-        <div className={styles.devices} role="group" aria-label="Pilih perangkat">
+        <div className={styles.devices} role="group" aria-label="Pick a device">
           {devices.map((item, index) => (
             <button
               key={item.name}
@@ -149,7 +149,7 @@ export default function MonitorDemo() {
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
             preserveAspectRatio="none"
             role="img"
-            aria-label={`Grafik ${device.metric} ${device.name}`}
+            aria-label={`${device.name} ${device.metric} graph`}
           >
             {[0.25, 0.5, 0.75].map((ratio) => (
               <line
@@ -183,7 +183,7 @@ export default function MonitorDemo() {
 
           <ol className={styles.log} aria-live="polite">
             {log.length === 0 && (
-              <li className={styles.empty}>Belum ada gangguan.</li>
+              <li className={styles.empty}>No faults yet.</li>
             )}
             {log.map((entry) => (
               <li key={entry.text}>

@@ -5,11 +5,11 @@ import CyberText from "./CyberText";
 import styles from "./noc-bot.module.css";
 
 const lines = [
-  "Halo, saya penjaga malam di sini.",
-  "Semua ONU online. Lanjut ngopi.",
-  "Redaman −19,8 dBm, masih aman.",
-  "Kabel itu jangan dicabut ya.",
-  "Ada tiket baru? Kirim ke saya.",
+  "Hi. I run the night shift.",
+  "All ONUs online. Coffee time.",
+  "RX −19.8 dBm. We're good.",
+  "Don't touch that cable.",
+  "Got a ticket? Send it over.",
 ];
 
 const racks = Array.from({ length: 8 }, (_, index) => index);
@@ -67,13 +67,13 @@ export default function NocBot() {
         <h2>
           <CyberText text="Power up the NOC." glitch />
         </h2>
-        <p>Geser sakelarnya, lalu klik robotnya untuk menyapa.</p>
+        <p>Flip the switch, then click the robot.</p>
 
         <button
           type="button"
           role="switch"
           aria-checked={on}
-          aria-label="Daya ruang NOC"
+          aria-label="NOC room power"
           className={styles.switch}
           onClick={flip}
         >
@@ -194,7 +194,7 @@ export default function NocBot() {
         <button
           type="button"
           className={styles.poke}
-          aria-label="Sapa robot NOC"
+          aria-label="Talk to the NOC robot"
           disabled={!on}
           onClick={() => setTalk((value) => value + 1)}
         >

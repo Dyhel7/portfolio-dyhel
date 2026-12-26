@@ -12,7 +12,7 @@ import portrait from "./portrait.webp";
 
 export const metadata = pageMetadata({
   title: `Info — ${profile.name}`,
-  description: `Pengalaman, pendidikan, dan skill ${profile.name}, ${profile.role} di ${profile.company}.`,
+  description: `Experience, education, and skills of ${profile.name}, ${profile.role} at ${profile.company}.`,
   path: "/info",
 });
 
@@ -24,9 +24,9 @@ export default function InfoPage() {
           <p>ABOUT ME</p>
 
           <h1>
-            I&apos;m passionate about building reliable systems that{" "}
+            I keep people{" "}
             <em>
-              <CyberText text="keep people connected." />
+              <CyberText text="connected." />
             </em>
           </h1>
         </Reveal>
@@ -44,15 +44,13 @@ export default function InfoPage() {
             <p className={styles.label}>CURRENTLY</p>
 
             <p>
-              Saya {profile.name}, biasa dipanggil {profile.nickname}. Saat ini
-              saya bekerja sebagai {profile.role} di {profile.company}:
-              memantau jaringan, menangani tiket gangguan, dan memastikan
-              layanan pelanggan kembali normal.
+              I&apos;m {profile.name}. Call me {profile.nickname}. I work in{" "}
+              {profile.role} at {profile.company}. I watch the network, handle
+              tickets, and get customers back online.
             </p>
 
             <p>
-              Saya lulusan D4 Teknik Informatika Multimedia Politeknik Negeri
-              Samarinda dengan pengalaman di IT support dan multimedia.
+              Multimedia informatics graduate, Politeknik Negeri Samarinda.
             </p>
           </Reveal>
         </div>
@@ -63,17 +61,16 @@ export default function InfoPage() {
           <div className={styles.storyIndex}>01</div>
 
           <div className={styles.storyCopy}>
-            <p className={styles.label}>MY BACKGROUND</p>
+            <p className={styles.label}>BACKGROUND</p>
 
             <h2>
               <CyberText text="From multimedia to networks." glitch />
             </h2>
 
             <p>
-              Saya kuliah di bidang multimedia, lalu masuk ke dunia jaringan.
-              Saya memulainya dari fundamental: LAN, WAN, TCP/IP, subnetting,
-              DNS, dan DHCP. Dasar itu membantu saya membaca gangguan dari alur
-              komunikasi antarperangkat, bukan hanya dari gejalanya.
+              I studied multimedia, then moved into networks. I started with
+              the basics: LAN, WAN, TCP/IP, subnetting, DNS, and DHCP. They help
+              me trace a fault to its source.
             </p>
           </div>
 
@@ -94,17 +91,16 @@ export default function InfoPage() {
           <div className={styles.storyIndex}>02</div>
 
           <div className={styles.storyCopy}>
-            <p className={styles.label}>WORKING IN A NOC</p>
+            <p className={styles.label}>IN THE NOC</p>
 
             <h2>
               <CyberText text="Turning alarms into actions." glitch />
             </h2>
 
             <p>
-              Saya memantau jaringan lewat RConfig dan Grafana. Saat ada
-              alarm, saya mengecek status ONU dan redaman optik, meneruskannya
-              ke teknisi lapangan bila perlu, lalu memastikan layanan benar-benar
-              normal sebelum tiket ditutup.
+              I watch the network in RConfig and Grafana. When an alarm hits, I
+              check the ONU and its optical signal, then escalate if needed. The
+              ticket closes when service is back.
             </p>
           </div>
 
@@ -134,16 +130,15 @@ export default function InfoPage() {
           <div className={styles.storyIndex}>03</div>
 
           <div className={styles.storyCopy}>
-            <p className={styles.label}>MAKING IT ALL HAPPEN</p>
+            <p className={styles.label}>IN THE LAB</p>
 
             <h2>
               <CyberText text="Learning by building." glitch />
             </h2>
 
             <p>
-              Di luar jam kerja saya membangun lab dengan MikroTik CHR,
-              VirtualBox, dan Winbox. Saya melakukan konfigurasi, menguji
-              koneksi, membaca log, lalu mendokumentasikan hasilnya.
+              After work, I build labs with MikroTik CHR, VirtualBox, and
+              Winbox. Configure, test, read the logs, write it down.
             </p>
           </div>
 
@@ -164,16 +159,16 @@ export default function InfoPage() {
           <div className={styles.storyIndex}>04</div>
 
           <div className={styles.storyCopy}>
-            <p className={styles.label}>BEYOND NETWORKING</p>
+            <p className={styles.label}>BEYOND NETWORKS</p>
 
             <h2>
               <CyberText text="I design things, too." glitch />
             </h2>
 
             <p>
-              Di Diskominfo Kota Samarinda saya membuat infografis, banner,
-              poster, dan konten media sosial, serta meliput dan menulis berita
-              kegiatan Pemkot.
+              At Diskominfo, Samarinda&apos;s city communications office, I
+              made infographics, banners, posters, and social media content. I
+              also covered city events and wrote the news.
             </p>
           </div>
 
@@ -229,7 +224,6 @@ export default function InfoPage() {
               <div>
                 <h3>{item.school}</h3>
                 <p>{item.program}</p>
-                {item.detail && <p>{item.detail}</p>}
                 <time>{item.period}</time>
               </div>
 

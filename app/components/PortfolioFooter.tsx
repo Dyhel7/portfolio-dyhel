@@ -21,8 +21,8 @@ export default function PortfolioFooter({
           <CyberText
             text={
               isWorkNext
-                ? "See the systems I’m building."
-                : "Read more about my journey."
+                ? "See what I build."
+                : "Get to know me."
             }
             glitch
           />

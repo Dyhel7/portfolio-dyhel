@@ -48,7 +48,7 @@ export default function GlitchPhoto({
       onPointerEnter={play}
       onClick={play}
     >
-      <Image src={src} alt={`Foto ${name}`} fill priority sizes={SIZES} />
+      <Image src={src} alt={`Portrait of ${name}`} fill priority sizes={SIZES} />
 
       {burst > 0 && (
         <div key={burst} className={styles.slices} aria-hidden="true">

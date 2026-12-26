@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="id"
+      lang="en"
       className={`${spaceGrotesk.variable} ${spaceMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning

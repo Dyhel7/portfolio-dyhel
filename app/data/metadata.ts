@@ -20,8 +20,8 @@ export function pageMetadata({
       description,
       url: path,
       type: "website",
-      locale: "id_ID",
-      siteName: `Portofolio ${profile.nickname}`,
+      locale: "en_US",
+      siteName: `${profile.nickname} Portfolio`,
       images: [
         {
           url: "/preview.png",

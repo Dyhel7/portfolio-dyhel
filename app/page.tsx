@@ -17,7 +17,7 @@ import styles from "./page.module.css";
 
 export const metadata = pageMetadata({
   title: `${profile.name} (${profile.nickname}) — ${profile.role}`,
-  description: `Portofolio ${profile.name}, ${profile.role} di ${profile.company}. Monitoring jaringan, FTTH, GPON, MikroTik, serta desain dan multimedia.`,
+  description: `${profile.name}, ${profile.role} at ${profile.company}. Networks, fiber, MikroTik, and design.`,
   path: "/",
 });
 
@@ -81,19 +81,19 @@ export default function WorkPage() {
 
             <div className={styles.heroMeta}>
               <p>
-                {profile.role} di {profile.company}, {profile.location}. Lulusan
-                D4 Teknik Informatika Multimedia Politeknik Negeri Samarinda.
+                {profile.role} at {profile.company}. Based in{" "}
+                {profile.location}.
               </p>
             </div>
 
             <p className={styles.fieldHint}>
-              Klik di mana saja untuk kirim sinyal
+              Click anywhere to send a signal
             </p>
 
             <a
               className={styles.scrollCue}
               href="#selected-work"
-              aria-label="Lihat project"
+              aria-label="See work"
             >
               <span>SEE WORK</span>
               <i>↓</i>
@@ -149,7 +149,7 @@ export default function WorkPage() {
         </article>
       </section>
 
-      <section className={styles.nocSection} aria-label="Ruang NOC interaktif">
+      <section className={styles.nocSection} aria-label="Interactive NOC room">
         <NocBot />
       </section>
 
